@@ -1,0 +1,26 @@
+---
+name: local-environment
+description: Start, health-check, and recover local development stacks (databases, API servers, web dev servers, mobile bundlers) reliably across restarts. Use when a task needs running services or after a machine/agent restart.
+---
+
+# Local Environment
+
+## Steps
+1. **Inventory** the services the task needs and their ports (e.g. DB 5432, API 5000, web 5173, bundler 8081).
+2. **Start long-lived services as background/daemon processes.** A service started inside a short-lived command may die when that command exits.
+3. **Order matters:** database → backend → frontend/bundler.
+4. **Wait for readiness**, don't assume it: DB logs "ready to accept connections"; API `/health` returns 200; dev server prints its URL.
+5. **After a restart**, databases may run crash recovery — wait for it to finish; don't treat startup errors as fatal immediately.
+6. **Migrations:** apply pending migrations before testing new schema-dependent code.
+7. **Record** which services are running (and how to restart them) in the task report.
+
+## Health-check snippet (Node 18+)
+```js
+const res = await fetch('http://localhost:5000/health');
+console.log(res.status, await res.text());
+```
+
+## Pitfalls
+- Debugging application code when the real problem is a stopped service.
+- Leaving duplicate servers fighting over the same port.
+- Running demo credentials or seed data against non-local environments.

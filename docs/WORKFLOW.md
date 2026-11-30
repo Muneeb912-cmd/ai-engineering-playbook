@@ -1,0 +1,57 @@
+# Delivery Workflow
+
+The end-to-end path from request to verified, reported change. Each stage names its owning role and skills.
+
+```mermaid
+flowchart TD
+  A([Request]) --> B["1 Intake<br/>Orchestrator · task-intake-and-planning"]
+  B --> C["2 Recon<br/>Implementer/Architect · codebase-reconnaissance"]
+  C --> D["3 Plan & Design<br/>Product Analyst + Architect"]
+  D --> E{"Material question?"}
+  E -- yes --> Q["Ask user<br/>(1–3 focused, with recommendation)"] --> D
+  E -- no --> F["4 Implement<br/>Implementer · implementation-loop"]
+  F --> G["5 Verify<br/>QA · verification-and-self-review"]
+  G --> H["6 Review (parallel)<br/>Code · UI/UX · Security"]
+  H --> I{"Blockers or Majors?"}
+  I -- yes --> F
+  I -- no --> J{"Integration authorized?"}
+  J -- no --> L
+  J -- yes --> K["7 Integrate<br/>DevOps · git-workflow"]
+  K --> L["8 Report<br/>Scribe · progress-reporting"]
+  L --> M([Final response])
+```
+
+## Stage gates
+
+| Stage | Exit criteria |
+|---|---|
+| 1 Intake | Tier chosen; outcome restated; context loaded |
+| 2 Recon | Build/test commands known; target code and its tests located; Git state known |
+| 3 Plan | Acceptance criteria, scope, risks, steps written; material questions answered |
+| 4 Implement | Diff complete; builds; targeted tests pass; self-reviewed |
+| 5 Verify | Every criterion has evidence; negative paths tested; test data cleaned up |
+| 6 Review | No open Blockers/Majors (or user-accepted) |
+| 7 Integrate | Scoped commits; checks pass on pushed tree; clean working tree; hashes recorded |
+| 8 Report | Task report + context + index written and re-read |
+
+## Playbooks
+
+### Feature (M)
+Intake → Recon → Analyst writes criteria → Architect designs (additive contracts, migrations) → Implement in steps → QA E2E → Code + UI/UX + Security review → commit by concern → push (if authorized) → report.
+
+### Bug fix (S)
+Intake → reproduce → `debugging-root-cause` → fix + regression test → verify → Code review → commit `fix(scope): …` → report.
+
+### UI polish from a screenshot (S)
+Intake (read the screenshot carefully) → locate component → fix cause (not symptom) → visual check at small + large widths → UI/UX review → report.
+
+### Repository / Git management (XS–S)
+Inspect (`status`, `branch -vv`, `remote -v`, `fetch`, `diff`) → run checks → stage by path, drop noise → scoped commits → push → verify clean → report.
+
+### Release (L)
+Everything above + changelog, version bump, migration plan, rollback plan, explicit user approval before deploy.
+
+## Working solo vs. multi-agent
+
+- **Solo:** run stages sequentially and announce role switches. Keep reviewer passes honest by re-reading the diff with that role's checklist.
+- **Multi-agent:** Orchestrator owns the plan and gates; reviewers run in parallel; all handoffs use the brief format in [`agents/README.md`](../agents/README.md#handoff-message-format). Avoid parallelism for steps that depend on each other.
