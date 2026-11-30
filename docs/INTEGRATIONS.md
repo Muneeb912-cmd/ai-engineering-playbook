@@ -13,7 +13,7 @@ cp -r ai-engineering-playbook/{AGENTS.md,rules,agents,skills,templates,docs} <yo
 
 Option B — submodule (keeps it updatable):
 ```
-git submodule add https://github.com/DukoDevs/ai-engineering-playbook .playbook
+git submodule add https://github.com/Muneeb912-cmd/ai-engineering-playbook .playbook
 ```
 Then create a short root `AGENTS.md` that says: *"Follow `.playbook/AGENTS.md`. Project-specific rules below take precedence."* and add your project rules underneath.
 
