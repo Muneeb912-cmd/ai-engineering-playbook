@@ -3,11 +3,12 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/release-v1.0.0-ff5b22.svg)](https://github.com/Muneeb912-cmd/ai-engineering-playbook/releases)
 [![AGENTS.md](https://img.shields.io/badge/standard-AGENTS.md-121317.svg)](AGENTS.md)
-[![Agent Roles](https://img.shields.io/badge/agent%20roles-10-2563eb.svg)](agents/README.md)
-[![Skills](https://img.shields.io/badge/SKILL.md%20workflows-11-16a34a.svg)](skills/README.md)
+[![Agent Roles](https://img.shields.io/badge/agent%20roles-13-2563eb.svg)](agents/README.md)
+[![Skills](https://img.shields.io/badge/SKILL.md%20workflows-25-16a34a.svg)](skills/README.md)
+[![Validate](https://github.com/Muneeb912-cmd/ai-engineering-playbook/actions/workflows/validate.yml/badge.svg)](https://github.com/Muneeb912-cmd/ai-engineering-playbook/actions/workflows/validate.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-7c3aed.svg)](CONTRIBUTING.md)
 
-**Universal `AGENTS.md`, AI coding rules, 10 multi-agent roles ("personalities"), 11 `SKILL.md` workflows, and cross-session continuity templates for AI-assisted software engineering.**
+**Universal `AGENTS.md`, AI coding rules, 13 multi-agent roles ("personalities"), 25 `SKILL.md` workflows, and cross-session continuity templates for AI-assisted software engineering.**
 
 Tool-agnostic plain Markdown — works out of the box with **Claude Code (`CLAUDE.md`)**, **Cursor (`.cursor/rules`)**, **GitHub Copilot (`.github/copilot-instructions.md`)**, **OpenAI Codex (`AGENTS.md`)**, **Gemini CLI (`GEMINI.md`)**, **Windsurf**, **Google Antigravity**, and any LLM chat interface.
 
@@ -21,9 +22,10 @@ This playbook gives any AI coding agent:
 
 - **Hard engineering guardrails** — understand first, preserve uncommitted user changes, never claim unverified test or push results.
 - **Right-sized delivery workflow** — proportional process for `XS`, `S`, `M`, and `L / Risky` tasks.
-- **10 specialized agent roles (personalities)** — switch hats in a single chat or assign roles across a multi-agent team.
-- **11 procedural `SKILL.md` skills** — repeatable checklists for planning, debugging, UI scale, security review, Git, and local dev stacks.
-- **Verified session continuity** — a configurable reporting system (`PROJECT_INDEX.md`, `PROJECT_CONTEXT.md`, dated task reports) so any human or AI resumes work cleanly.
+- **13 specialized agent roles (personalities)** — switch hats in a single chat or assign roles across a multi-agent team.
+- **25 procedural `SKILL.md` skills** — repeatable checklists for planning, debugging, UI, security, Git, local stacks, CI/CD, testing, APIs, performance, operations, and privacy.
+- **Maintenance discipline** — legacy code audits, tech debt review, and lean, boilerplate-free code.
+- **Safe, verified continuity** — private, redacted, recoverable records (`PROJECT_INDEX.md`, `PROJECT_CONTEXT.md`, dated task reports) so any human or AI resumes work cleanly.
 
 ---
 
@@ -36,10 +38,9 @@ flowchart LR
   PA --> AR[Architect]
   AR --> IM[Implementer]
   IM --> QA[QA Engineer]
-  IM --> CR[Code Reviewer]
-  IM --> UX[UI/UX Reviewer]
-  IM --> SR[Security Reviewer]
-  QA --> O
+  QA --> CR[Code Reviewer]
+  QA --> UX[UI/UX Reviewer]
+  QA --> SR[Security Reviewer]
   CR --> O
   UX --> O
   SR --> O
@@ -65,7 +66,7 @@ Then create a short `AGENTS.md` (or `CLAUDE.md` / `GEMINI.md`) in your repositor
 
 ```markdown
 Follow `.playbook/AGENTS.md` for all engineering, Git, verification, and reporting rules.
-Set `REPORTS_ROOT = docs/reports` (or your local central reports directory).
+Set `REPORTS_ROOT = ~/reports` (keep records out of public repositories; see rule 07).
 
 ## Project-Specific Rules
 - Stack: ...
@@ -76,15 +77,18 @@ Set `REPORTS_ROOT = docs/reports` (or your local central reports directory).
 
 ```bash
 git clone https://github.com/Muneeb912-cmd/ai-engineering-playbook.git
-cp -r ai-engineering-playbook/{AGENTS.md,rules,agents,skills,templates,docs} /path/to/your-repo/
+mkdir -p /path/to/your-repo/.playbook
+cp -r ai-engineering-playbook/{AGENTS.md,rules,agents,skills,templates,docs} /path/to/your-repo/.playbook/
 ```
+
+Then add the same short root instruction file as in Option A.
 
 ### Tool-Specific Setup
 
 | AI Coding Assistant | Instruction File | Setup Guide |
 |---|---|---|
 | **OpenAI Codex / AGENTS.md tools** | `AGENTS.md` | Copy or point directly to [AGENTS.md](AGENTS.md) |
-| **Claude Code** | `CLAUDE.md` + `.claude/skills/` | Reference `AGENTS.md`; drop `skills/*/SKILL.md` into `.claude/skills/` |
+| **Claude Code** | `CLAUDE.md` | Add `@.playbook/AGENTS.md`; read the [skills note](docs/INTEGRATIONS.md#2-wire-it-into-your-tool) before copying skills |
 | **Cursor** | `AGENTS.md` or `.cursor/rules/*.mdc` | Works directly with root `AGENTS.md` or scoped `.mdc` rules |
 | **GitHub Copilot** | `.github/copilot-instructions.md` | Paste the 10 non-negotiables and link `AGENTS.md` |
 | **Gemini CLI** | `GEMINI.md` | Point to `AGENTS.md` and `rules/` |
@@ -100,10 +104,13 @@ Detailed instructions for every tool: **[docs/INTEGRATIONS.md](docs/INTEGRATIONS
 ```text
 ai-engineering-playbook/
 ├── AGENTS.md                   # Entry point: 10 non-negotiables, tiers, flow, response contract
-├── rules/                      # Modular engineering rules (01–08) + real-world field notes (09)
-├── agents/                     # 10 agent personalities/roles + handoff protocol & severity scale
-├── skills/                     # 11 procedural SKILL.md workflows (YAML front matter)
-├── templates/                  # Project context, task report, central index, handoff, PR template
+├── rules/                      # Engineering rules (01–08, 10–12) + field notes (09)
+├── agents/                     # 13 agent personalities/roles + handoff protocol & severity scale
+├── skills/                     # 25 procedural SKILL.md workflows (YAML front matter)
+├── templates/                  # Context, task report, index, handoff, PR, audit report, debt register
+├── evals/                      # Behavior scenarios to test whether the playbook helps
+├── scripts/validate.mjs        # Link, anchor, skill metadata, index, and count checks
+├── .github/workflows/          # CI that runs the validator
 └── docs/
     ├── WORKFLOW.md             # End-to-end delivery lifecycle, stage gates & playbooks
     └── INTEGRATIONS.md         # Wiring guide for Claude, Cursor, Copilot, Codex, Gemini, Antigravity
@@ -124,10 +131,13 @@ ai-engineering-playbook/
 | [07](rules/07-reporting-and-continuity.md) | **Reporting & Continuity** | Configurable `REPORTS_ROOT`, task reports, `PROJECT_CONTEXT.md`, `PROJECT_INDEX.md` |
 | [08](rules/08-definition-of-done.md) | **Definition of Done** | 12-point completion gate & concise factual final-response contract |
 | [09](rules/09-field-notes.md) | **Field Notes** | Battle-tested lessons from multi-repo mobile + API + web delivery |
+| [10](rules/10-clean-code.md) | **Clean Code, No Boilerplate** | Least code that solves the problem, and what never to cut |
+| [11](rules/11-ci-cd.md) | **CI/CD** | Trustworthy checks, pipeline security, safe delivery, measured optimization |
+| [12](rules/12-secrets-supply-chain-and-hardening.md) | **Secrets, Supply Chain & Lasting Security** | Secret lifecycle, dependency trust, crypto agility, code obfuscation |
 
 ---
 
-## 10 Specialized Agent Roles (`agents/`)
+## 13 Specialized Agent Roles (`agents/`)
 
 Every role defines its **mission, personality, inputs, responsibilities, outputs, checklist, and handoff target** — see [agents/README.md](agents/README.md).
 
@@ -142,11 +152,14 @@ Every role defines its **mission, personality, inputs, responsibilities, outputs
 | **QA / Test Engineer** | Automated suites, E2E checks, negative paths | [qa-engineer.md](agents/qa-engineer.md) |
 | **Security Reviewer** | Threat modeling, authz, tenant isolation, secrets | [security-reviewer.md](agents/security-reviewer.md) |
 | **DevOps / Release Manager** | Clean Git history, CI, local stacks, releases | [devops-release.md](agents/devops-release.md) |
-| **Documentation & Reporting Scribe** | READMEs, task reports, context handoffs | [scribe.md](agents/scribe.md) |
+| **Documentation & Reporting Scribe** | READMEs, task reports, context handoffs, record safety | [scribe.md](agents/scribe.md) |
+| **Legacy Code Auditor** | Inherited-code audit & safe-change plan | [legacy-code-auditor.md](agents/legacy-code-auditor.md) |
+| **Tech Debt Reviewer** | Debt register, scoring & paydown plan | [tech-debt-reviewer.md](agents/tech-debt-reviewer.md) |
+| **CI/CD Engineer** | Pipeline automation, hardening & optimization | [cicd-engineer.md](agents/cicd-engineer.md) |
 
 ---
 
-## 11 Reusable `SKILL.md` Workflows (`skills/`)
+## 25 Reusable `SKILL.md` Workflows (`skills/`)
 
 | Skill | When to Invoke |
 |---|---|
@@ -161,6 +174,20 @@ Every role defines its **mission, personality, inputs, responsibilities, outputs
 | [git-workflow](skills/git-workflow/SKILL.md) | Scoped Conventional Commits, line-ending hygiene, safe pushes & PRs |
 | [local-environment](skills/local-environment/SKILL.md) | Running DBs, APIs, and dev servers as healthy background daemons |
 | [progress-reporting](skills/progress-reporting/SKILL.md) | Writing dated task reports, context updates, and index rows |
+| [secrets-management](skills/secrets-management/SKILL.md) | Storing, scanning, rotating, and handling leaked secrets |
+| [supply-chain-security](skills/supply-chain-security/SKILL.md) | Vetting dependencies, advisories, and periodic posture reviews |
+| [code-hardening](skills/code-hardening/SKILL.md) | Obfuscating and hardening your own release builds |
+| [incident-response](skills/incident-response/SKILL.md) | Containing and learning from security incidents |
+| [safe-record-keeping](skills/safe-record-keeping/SKILL.md) | Keeping records private, redacted, intact, and backed up |
+| [clean-code](skills/clean-code/SKILL.md) | Writing lean code and cleaning up without changing behavior |
+| [legacy-code-audit](skills/legacy-code-audit/SKILL.md) | Auditing inherited or untested code before changing it |
+| [tech-debt-review](skills/tech-debt-review/SKILL.md) | Scoring, prioritizing, and tracking technical debt |
+| [cicd-pipeline](skills/cicd-pipeline/SKILL.md) | Building, hardening, fixing, and speeding up pipelines |
+| [testing-strategy](skills/testing-strategy/SKILL.md) | Choosing test levels and keeping suites trustworthy |
+| [api-design](skills/api-design/SKILL.md) | Designing retry-safe, backward-compatible contracts |
+| [performance](skills/performance/SKILL.md) | Measuring, profiling, and fixing slowness or cost |
+| [observability-operations](skills/observability-operations/SKILL.md) | Logs, metrics, alerts, runbooks, and tested recovery |
+| [data-privacy](skills/data-privacy/SKILL.md) | Handling personal data from collection to deletion |
 
 ---
 
@@ -170,6 +197,10 @@ Every role defines its **mission, personality, inputs, responsibilities, outputs
   > *"Follow `AGENTS.md`. Start as Product Analyst and Architect to plan this feature, then implement it, run a Security Reviewer + Code Reviewer pass, and finish with the Scribe report."*
 - **Invoke a single specialist:**
   > *"Act as the Security Reviewer (`agents/security-reviewer.md`) using `skills/security-review/SKILL.md` and audit my staged diff."*
+- **Audit inherited code:**
+  > *"Act as the Legacy Code Auditor and use `skills/legacy-code-audit/SKILL.md` on the billing module. Read-only; finish with an audit report."*
+- **Speed up CI:**
+  > *"Use `skills/cicd-pipeline/SKILL.md`. Measure our recent runs, fix the biggest cost, and report before and after."*
 - **Resume work in a fresh session:**
   > *"Use `skills/resume-and-handoff/SKILL.md` to read `PROJECT_INDEX.md` and `PROJECT_CONTEXT.md`, reconcile with `git status`, and continue from the next step."*
 
@@ -177,14 +208,23 @@ Every role defines its **mission, personality, inputs, responsibilities, outputs
 
 ## Frequently Asked Questions
 
-**Can a single AI assistant use all 10 agent roles?**  
+**Can a single AI assistant use all 13 agent roles?**  
 Yes. A single agent can run the stages sequentially and switch hats explicitly (e.g., Implementer → QA Engineer → Security Reviewer → Scribe). Multi-agent frameworks can assign each role file directly as a sub-agent system prompt.
 
 **Does this lock me into one AI provider or IDE?**  
-No. Everything is plain Markdown with standard `AGENTS.md` and `SKILL.md` conventions. It works identically with Claude, Gemini, GPT/Codex, Copilot, Cursor, Windsurf, Antigravity, or local open-weight models.
+No. Everything is plain Markdown with standard `AGENTS.md` and `SKILL.md` conventions. The same files can be used with Claude, Gemini, GPT/Codex, Copilot, Cursor, Windsurf, Antigravity, or local open-weight models. How closely each one follows them varies.
 
 **How does cross-session continuity work?**  
-Configure `REPORTS_ROOT` (e.g., `docs/reports`, `~/reports`, or `G:\Reports`). After every task, the agent writes a dated task report, updates `PROJECT_CONTEXT.md`, and updates `PROJECT_INDEX.md` so future sessions never lose progress or repeat completed work.
+Configure a private `REPORTS_ROOT` (e.g., `~/reports`). After each task the agent writes a record sized to the task (a one-line entry for a completed XS change, otherwise a dated report), updates `PROJECT_CONTEXT.md` and, when needed, `PROJECT_INDEX.md`, so future sessions never lose progress or repeat completed work.
+
+**Is it safe to keep reports in my repository?**  
+Only if the repository is private and everyone who can read it may see them. Reports can describe weaknesses, and Git history keeps deleted content. See [safe storage](rules/07-reporting-and-continuity.md#safe-storage).
+
+---
+
+## Does It Work?
+
+The validator checks that the repository is consistent. Whether assistants behave better with the playbook is a separate question: [evals/](evals/README.md) defines how to test it, and **no results are recorded yet**.
 
 ---
 

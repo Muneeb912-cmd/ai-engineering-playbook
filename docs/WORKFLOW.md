@@ -32,7 +32,7 @@ flowchart TD
 | 5 Verify | Every criterion has evidence; negative paths tested; test data cleaned up |
 | 6 Review | No open Blockers/Majors (or user-accepted) |
 | 7 Integrate | Scoped commits; checks pass on pushed tree; clean working tree; hashes recorded |
-| 8 Report | Task report + context + index written and re-read |
+| 8 Report | [Record for the tier](../rules/07-reporting-and-continuity.md#what-to-write-by-tier) written, redacted, and re-read |
 
 ## Playbooks
 
@@ -50,6 +50,24 @@ Inspect (`status`, `branch -vv`, `remote -v`, `fetch`, `diff`) → run checks �
 
 ### Release (L)
 Everything above + changelog, version bump, migration plan, rollback plan, explicit user approval before deploy.
+
+### Legacy code audit (M–L)
+Intake (what decision does it inform?) → `legacy-code-audit`, read-only: baseline → map → hotspots → findings → [audit report](../templates/AUDIT_REPORT.md) → store privately → user decides. Fixes are separate tasks.
+
+### Tech debt review (S–M)
+Load the register → gather evidence → score → decide → report the top 3 → schedule paydown as separate tasks.
+
+### Cleanup / refactor (S–M)
+Agree scope → safety net of passing or characterization tests → `clean-code`, one kind of change at a time → same tests pass → Code review → commit `refactor(scope): …` apart from behavior changes → report.
+
+### Leaked secret or security incident (L)
+Alert the owner → preserve evidence → rotate or contain with approval (`secrets-management`, `incident-response`) → scope → fix and recover → blameless review → restricted record.
+
+### Hardened release (L)
+Release playbook + no secrets in client → `code-hardening` → test the release build → store mapping and symbol files privately.
+
+### CI/CD change or optimization (M; L for deploys, secrets, or permissions)
+Read pipeline and run history → measure baseline → change → validate → security review → push (if authorized) → observe real runs → report before → after and rollback.
 
 ## Working solo vs. multi-agent
 
