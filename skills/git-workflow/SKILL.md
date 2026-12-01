@@ -13,7 +13,7 @@ git remote -v
 git log -n 5 --oneline
 git fetch origin
 git diff --stat
-git diff --ignore-all-space --stat   # spot line-ending-only churn
+git diff --ignore-cr-at-eol --stat   # files missing here differ only in line endings
 ```
 
 ## Stage and commit (by concern)
@@ -25,7 +25,7 @@ git commit -m "fix(layout): <imperative summary>"
 git add -- <explicit paths for concern B>
 git commit -m "feat(spaces): <imperative summary>"
 ```
-Restore files whose only change is line endings: `git restore --worktree -- <file>`.
+Leave line-ending-only files unstaged. `git restore --worktree -- <file>` discards the working copy: use it only for churn you created, or with approval ([rule 04](../../rules/04-git-and-commits.md#before-every-commit)).
 
 ## Before pushing
 - Checks pass on this exact tree (build, tests).
@@ -43,9 +43,9 @@ Report hashes and the pushed range from the output.
 ## Create a repository (GitHub CLI)
 1. Confirm **owner** (personal vs organization), **name**, and **visibility** with the user.
 2. Check the name is free: `gh repo view <owner>/<name>` should fail.
-3. Initialize locally, commit, then:
+3. Initialize locally, scan for secrets and private files, commit, then use the confirmed visibility (if unsure, `--private`):
    ```
-   gh repo create <owner>/<name> --public --source . --remote origin --push --description "<desc>"
+   gh repo create <owner>/<name> --<private|public> --source . --remote origin --push --description "<desc>"
    ```
 4. Verify: `gh repo view <owner>/<name> --json url,visibility,defaultBranchRef`.
 
