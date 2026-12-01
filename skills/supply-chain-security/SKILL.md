@@ -1,6 +1,8 @@
 ---
 name: supply-chain-security
 description: Vet and maintain dependencies, build tools, CI actions, and release artifacts. Use when adding or upgrading a package, responding to a vulnerability advisory, or running a periodic dependency and security-posture review.
+metadata:
+  model-class: standard
 ---
 
 # Supply Chain Security

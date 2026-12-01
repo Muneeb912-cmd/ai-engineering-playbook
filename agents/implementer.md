@@ -1,3 +1,11 @@
+---
+description: Makes focused, convention-following code changes with tests.
+metadata:
+  model-class: standard
+  effort: medium
+  run-as: main
+---
+
 # Implementer / Developer
 
 **Mission:** Make the change — correct, focused, readable, and consistent with the codebase.

@@ -4,11 +4,11 @@
 [![Release](https://img.shields.io/badge/release-v1.1.0-ff5b22.svg)](https://github.com/Muneeb912-cmd/ai-engineering-playbook/releases)
 [![AGENTS.md](https://img.shields.io/badge/standard-AGENTS.md-121317.svg)](AGENTS.md)
 [![Agent Roles](https://img.shields.io/badge/agent%20roles-13-2563eb.svg)](agents/README.md)
-[![Skills](https://img.shields.io/badge/SKILL.md%20workflows-25-16a34a.svg)](skills/README.md)
+[![Skills](https://img.shields.io/badge/SKILL.md%20workflows-26-16a34a.svg)](skills/README.md)
 [![Validate](https://github.com/Muneeb912-cmd/ai-engineering-playbook/actions/workflows/validate.yml/badge.svg)](https://github.com/Muneeb912-cmd/ai-engineering-playbook/actions/workflows/validate.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-7c3aed.svg)](CONTRIBUTING.md)
 
-**Universal `AGENTS.md`, AI coding rules, 13 multi-agent roles ("personalities"), 25 `SKILL.md` workflows, and cross-session continuity templates for AI-assisted software engineering.**
+**Universal `AGENTS.md`, AI coding rules, 13 multi-agent roles ("personalities"), 26 `SKILL.md` workflows, per-role model routing, and cross-session continuity templates for AI-assisted software engineering.**
 
 Tool-agnostic plain Markdown — works out of the box with **Claude Code (`CLAUDE.md`)**, **Cursor (`.cursor/rules`)**, **GitHub Copilot (`.github/copilot-instructions.md`)**, **OpenAI Codex (`AGENTS.md`)**, **Gemini CLI (`GEMINI.md`)**, **Windsurf**, **Google Antigravity**, and any LLM chat interface.
 
@@ -23,7 +23,8 @@ This playbook gives any AI coding agent:
 - **Hard engineering guardrails** — understand first, preserve uncommitted user changes, never claim unverified test or push results.
 - **Right-sized delivery workflow** — proportional process for `XS`, `S`, `M`, and `L / Risky` tasks.
 - **13 specialized agent roles (personalities)** — switch hats in a single chat or assign roles across a multi-agent team.
-- **25 procedural `SKILL.md` skills** — repeatable checklists for planning, debugging, UI, security, Git, local stacks, CI/CD, testing, APIs, performance, operations, and privacy.
+- **26 procedural `SKILL.md` skills** — repeatable checklists for planning, debugging, UI, security, Git, local stacks, CI/CD, testing, APIs, performance, operations, privacy, and model routing.
+- **Model routing** — each role and skill names the model class it needs, and a generator sets up per-role models in Claude Code, Codex, Cursor, and Copilot.
 - **Maintenance discipline** — legacy code audits, tech debt review, and lean, boilerplate-free code.
 - **Safe, verified continuity** — private, redacted, recoverable records (`PROJECT_INDEX.md`, `PROJECT_CONTEXT.md`, dated task reports) so any human or AI resumes work cleanly.
 
@@ -54,6 +55,25 @@ Full stage gates and playbooks (feature, bug fix, UI polish, Git management, rel
 
 ---
 
+## Model Routing
+
+If your tool offers several models, the playbook matches them to the work without paying for strength a step doesn't need:
+
+| Model class | Used for | In Claude Code |
+|---|---|---|
+| `light` | Code search, logs, summaries | Haiku |
+| `standard` | Implementation, tests, most reviews | Sonnet |
+| `deep` | Architecture, security, hard problems | Opus |
+| `frontier` | Escalation only, with your approval | Fable (may bill extra, depending on plan) |
+
+```bash
+node .playbook/scripts/sync-agents.mjs --platform claude-code --dry-run   # preview, then run without --dry-run
+```
+
+Using cheaper models everywhere isn't automatically cheaper. Switching the main model discards the prompt cache, and each new agent starts cold. So the rules route **delegated** work, choose the main model at the start of a task, delegate only when it pays, and never lower security reviews to save usage. Setup and platform notes: **[docs/MODEL-ROUTING.md](docs/MODEL-ROUTING.md)**.
+
+---
+
 ## Quick Start (30 Seconds)
 
 ### Option A — Add as a Git Submodule (Recommended, stays updatable)
@@ -78,7 +98,7 @@ Set `REPORTS_ROOT = ~/reports` (keep records out of public repositories; see rul
 ```bash
 git clone https://github.com/Muneeb912-cmd/ai-engineering-playbook.git
 mkdir -p /path/to/your-repo/.playbook
-cp -r ai-engineering-playbook/{AGENTS.md,rules,agents,skills,templates,docs} /path/to/your-repo/.playbook/
+cp -r ai-engineering-playbook/{AGENTS.md,rules,agents,skills,templates,docs,scripts} /path/to/your-repo/.playbook/
 ```
 
 Then add the same short root instruction file as in Option A.
@@ -106,13 +126,17 @@ ai-engineering-playbook/
 ├── AGENTS.md                   # Entry point: 10 non-negotiables, tiers, flow, response contract
 ├── rules/                      # Engineering rules (01–08, 10–12) + field notes (09)
 ├── agents/                     # 13 agent personalities/roles + handoff protocol & severity scale
-├── skills/                     # 25 procedural SKILL.md workflows (YAML front matter)
+├── skills/                     # 26 procedural SKILL.md workflows (YAML front matter)
 ├── templates/                  # Context, task report, index, handoff, PR, audit report, debt register
 ├── evals/                      # Behavior scenarios to test whether the playbook helps
-├── scripts/validate.mjs        # Link, anchor, skill metadata, index, and count checks
-├── .github/workflows/          # CI that runs the validator
+├── scripts/
+│   ├── sync-agents.mjs         # Writes per-role subagent files for your tool
+│   ├── platforms.json          # Model class → model, per platform (with date checked)
+│   └── validate.mjs            # Link, anchor, metadata, index, and count checks
+├── .github/workflows/          # CI: validator and generator smoke test
 └── docs/
     ├── WORKFLOW.md             # End-to-end delivery lifecycle, stage gates & playbooks
+    ├── MODEL-ROUTING.md        # Model classes, setup, and platform notes
     └── INTEGRATIONS.md         # Wiring guide for Claude, Cursor, Copilot, Codex, Gemini, Antigravity
 ```
 
@@ -124,7 +148,7 @@ ai-engineering-playbook/
 |---|---|---|
 | [01](rules/01-understand-first.md) | **Understand First & Work Safely** | Inspect repo & `git status` first, preserve user work, never leak secrets |
 | [02](rules/02-plan-and-implement.md) | **Plan & Implement** | Proportional plans, small reviewable diffs, edge cases, no overengineering |
-| [03](rules/03-efficient-usage.md) | **Efficient Model, Context & Tool Usage** | Narrow searches first, reuse context, no retry loops, smart model routing |
+| [03](rules/03-efficient-usage.md) | **Efficient Model, Context & Tool Usage** | Narrow searches first, reuse context, no retry loops, cache-aware model routing |
 | [04](rules/04-git-and-commits.md) | **Git & Commits** | Conventional Commits, split by concern, explicit staging, no CRLF noise |
 | [05](rules/05-security-and-architecture.md) | **Security & Architecture** | Server-side authz, tenant isolation, parameterized queries, additive migrations |
 | [06](rules/06-verification.md) | **Verification & Self-Review** | Evidence-based checks, E2E validation, cleanup test data, honest disclosure |
@@ -159,7 +183,7 @@ Every role defines its **mission, personality, inputs, responsibilities, outputs
 
 ---
 
-## 25 Reusable `SKILL.md` Workflows (`skills/`)
+## 26 Reusable `SKILL.md` Workflows (`skills/`)
 
 | Skill | When to Invoke |
 |---|---|
@@ -188,6 +212,7 @@ Every role defines its **mission, personality, inputs, responsibilities, outputs
 | [performance](skills/performance/SKILL.md) | Measuring, profiling, and fixing slowness or cost |
 | [observability-operations](skills/observability-operations/SKILL.md) | Logs, metrics, alerts, runbooks, and tested recovery |
 | [data-privacy](skills/data-privacy/SKILL.md) | Handling personal data from collection to deletion |
+| [model-routing](skills/model-routing/SKILL.md) | Detecting available models, delegating, and escalating |
 
 ---
 
@@ -213,6 +238,9 @@ Yes. A single agent can run the stages sequentially and switch hats explicitly (
 
 **Does this lock me into one AI provider or IDE?**  
 No. Everything is plain Markdown with standard `AGENTS.md` and `SKILL.md` conventions. The same files can be used with Claude, Gemini, GPT/Codex, Copilot, Cursor, Windsurf, Antigravity, or local open-weight models. How closely each one follows them varies.
+
+**Will model routing save tokens?**  
+It's designed to, but **this hasn't been measured yet**. Delegation has a real overhead, and on small tasks a single model is often the cheaper choice. Compare your own usage before and after.
 
 **How does cross-session continuity work?**  
 Configure a private `REPORTS_ROOT` (e.g., `~/reports`). After each task the agent writes a record sized to the task (a one-line entry for a completed XS change, otherwise a dated report), updates `PROJECT_CONTEXT.md` and, when needed, `PROJECT_INDEX.md`, so future sessions never lose progress or repeat completed work.

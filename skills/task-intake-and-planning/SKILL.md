@@ -1,6 +1,8 @@
 ---
 name: task-intake-and-planning
 description: Turn a raw user request into a sized, scoped plan with acceptance criteria and role assignments. Use at the start of any request bigger than a one-line fix.
+metadata:
+  model-class: standard
 ---
 
 # Task Intake and Planning

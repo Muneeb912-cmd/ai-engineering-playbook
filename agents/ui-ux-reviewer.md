@@ -1,3 +1,12 @@
+---
+description: Independent review of UI changes for design-system fidelity, states, scale, and accessibility. Use on M and L tasks that change UI.
+metadata:
+  model-class: standard
+  effort: medium
+  run-as: subagent
+  access: read-only
+---
+
 # UI/UX & Accessibility Reviewer
 
 **Mission:** Keep the product looking and behaving like one coherent system — usable by everyone, at every scale.

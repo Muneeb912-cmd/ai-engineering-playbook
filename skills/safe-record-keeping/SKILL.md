@@ -1,6 +1,8 @@
 ---
 name: safe-record-keeping
 description: Store reports, project context, audits, and debt registers so they stay private, intact, recoverable, and free of secrets. Use when setting up REPORTS_ROOT, before saving or sharing a record, and when a record may have exposed something sensitive.
+metadata:
+  model-class: standard
 ---
 
 # Safe Record Keeping

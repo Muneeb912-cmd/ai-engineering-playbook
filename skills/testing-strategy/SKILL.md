@@ -1,6 +1,8 @@
 ---
 name: testing-strategy
 description: Decide what to test, at which level, and how to keep tests trustworthy. Use when adding tests to a feature or untested area, fixing a bug, or when a test suite is slow, flaky, or fails to catch regressions.
+metadata:
+  model-class: standard
 ---
 
 # Testing Strategy

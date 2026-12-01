@@ -1,6 +1,8 @@
 ---
 name: performance
 description: Diagnose and improve latency, throughput, memory, load time, or cost using measurements. Use when something is slow or expensive, before optimizing, or when a change could affect performance at scale.
+metadata:
+  model-class: standard
 ---
 
 # Performance

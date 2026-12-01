@@ -1,0 +1,58 @@
+{
+  "claude-code": {
+    "checked": "2026-12-01",
+    "source": "https://code.claude.com/docs/en/sub-agents",
+    "format": "claude",
+    "directory": ".claude/agents",
+    "extension": ".md",
+    "scoutName": "Explore",
+    "extraCost": ["fable"],
+    "classes": {
+      "light": { "model": "haiku" },
+      "standard": { "model": "sonnet" },
+      "deep": { "model": "opus" }
+    }
+  },
+  "codex": {
+    "checked": "2026-12-01",
+    "source": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+    "format": "codex",
+    "directory": ".codex/agents",
+    "extension": ".toml",
+    "scoutName": "scout",
+    "extraCost": ["astra"],
+    "classes": {
+      "light": { "model": "gpt-6-luna", "effort": "high" },
+      "standard": { "model": "gpt-6.2-sol" },
+      "deep": { "model": "gpt-6.2-sol" }
+    }
+  },
+  "cursor": {
+    "checked": "2026-12-01",
+    "source": "https://docs.grok.com/build/agents-window/subagents",
+    "format": "cursor",
+    "directory": ".cursor/agents",
+    "extension": ".md",
+    "scoutName": "scout",
+    "extraCost": [],
+    "classes": {
+      "light": { "model": "inherit" },
+      "standard": { "model": "inherit" },
+      "deep": { "model": "inherit" }
+    }
+  },
+  "copilot": {
+    "checked": "2026-12-01",
+    "source": "https://docs.github.com/en/copilot/reference/custom-agents-configuration",
+    "format": "copilot",
+    "directory": ".github/agents",
+    "extension": ".agent.md",
+    "scoutName": "scout",
+    "extraCost": [],
+    "classes": {
+      "light": { "model": "inherit" },
+      "standard": { "model": "inherit" },
+      "deep": { "model": "inherit" }
+    }
+  }
+}

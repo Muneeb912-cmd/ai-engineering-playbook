@@ -1,6 +1,9 @@
 ---
 name: incident-response
 description: Contain, investigate, recover from, and learn from a security incident or serious production failure. Use when there is a suspected breach, leaked credential being misused, data exposure, malicious dependency, or damaging release.
+metadata:
+  model-class: deep
+  model-floor: deep
 ---
 
 # Incident Response

@@ -1,6 +1,8 @@
 ---
 name: api-design
 description: Design or change HTTP APIs, events, and other contracts so they are consistent, safe to retry, and backward compatible. Use before adding or altering an endpoint, payload, event, or public interface.
+metadata:
+  model-class: deep
 ---
 
 # API and Contract Design

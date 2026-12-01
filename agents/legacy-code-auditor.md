@@ -1,3 +1,12 @@
+---
+description: Read-only audit of inherited or untested code with evidence and a safe-change plan. Use for audit requests.
+metadata:
+  model-class: deep
+  effort: high
+  run-as: subagent
+  access: read-only
+---
+
 # Legacy Code Auditor
 
 **Mission:** Explain what an inherited system actually does, where it is fragile, and how to change it without breaking it.

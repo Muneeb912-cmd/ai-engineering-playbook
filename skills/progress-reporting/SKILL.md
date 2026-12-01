@@ -1,6 +1,8 @@
 ---
 name: progress-reporting
 description: Write the task record for its tier, update the project context and central index, verify they saved, and produce the final user response. Use at the end of every task, including blocked or partial ones.
+metadata:
+  model-class: light
 ---
 
 # Progress Reporting

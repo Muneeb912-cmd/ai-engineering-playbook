@@ -16,6 +16,7 @@ Thanks for helping improve the playbook.
 | Step-by-step procedure | `skills/<name>/SKILL.md` |
 | Reusable document shape | `templates/` |
 | Process / lifecycle | `docs/WORKFLOW.md` |
+| Platform and model facts | `scripts/platforms.json` and `docs/MODEL-ROUTING.md`, with the date checked and an official source |
 
 ## Process
 1. Open an issue describing the problem the change solves.

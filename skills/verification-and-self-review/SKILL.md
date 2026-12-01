@@ -1,6 +1,8 @@
 ---
 name: verification-and-self-review
 description: Choose and run the right checks for a change, verify end to end where it matters, and report results honestly. Use before claiming any change works or is complete.
+metadata:
+  model-class: standard
 ---
 
 # Verification and Self-Review

@@ -29,6 +29,7 @@ Skills are repeatable procedures an agent loads **when the task calls for them**
 | [performance](performance/SKILL.md) | Slowness, cost, or scale | Implementer, Architect |
 | [observability-operations](observability-operations/SKILL.md) | Production visibility and recovery | DevOps / Release, Architect |
 | [data-privacy](data-privacy/SKILL.md) | Personal data handling | Security Reviewer, Product Analyst |
+| [model-routing](model-routing/SKILL.md) | Choosing models, delegating, escalating, setting up per-role models | Orchestrator |
 
 ## Writing a new skill
 
@@ -36,6 +37,8 @@ Skills are repeatable procedures an agent loads **when the task calls for them**
 ---
 name: kebab-case-name
 description: One or two sentences — what it does and exactly when to use it.
+metadata:
+  model-class: standard      # light | standard | deep
 ---
 
 # Title

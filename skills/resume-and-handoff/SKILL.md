@@ -1,6 +1,8 @@
 ---
 name: resume-and-handoff
 description: Resume earlier work from reports and the live repo without repeating it, or hand work to another agent/human with a complete, compact brief. Use when continuing a previous session, after a restart, or when delegating.
+metadata:
+  model-class: standard
 ---
 
 # Resume and Handoff

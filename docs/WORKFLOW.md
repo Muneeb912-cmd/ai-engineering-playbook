@@ -25,7 +25,7 @@ flowchart TD
 
 | Stage | Exit criteria |
 |---|---|
-| 1 Intake | Tier chosen; outcome restated; context loaded |
+| 1 Intake | Tier chosen; outcome restated; context loaded; [main model fits the tier](MODEL-ROUTING.md) |
 | 2 Recon | Build/test commands known; target code and its tests located; Git state known |
 | 3 Plan | Acceptance criteria, scope, risks, steps written; material questions answered |
 | 4 Implement | Diff complete; builds; targeted tests pass; self-reviewed |
@@ -71,5 +71,5 @@ Read pipeline and run history → measure baseline → change → validate → s
 
 ## Working solo vs. multi-agent
 
-- **Solo:** run stages sequentially and announce role switches. Keep reviewer passes honest by re-reading the diff with that role's checklist.
+- **Solo:** run stages sequentially and announce role switches. Keep reviewer passes honest by re-reading the diff with that role's checklist. Don't switch models per role; [delegate](MODEL-ROUTING.md) the steps where a separate agent pays.
 - **Multi-agent:** Orchestrator owns the plan and gates; reviewers run in parallel; all handoffs use the brief format in [`agents/README.md`](../agents/README.md#handoff-message-format). Avoid parallelism for steps that depend on each other.

@@ -1,6 +1,8 @@
 ---
 name: tech-debt-review
 description: Identify, score, prioritize, and track technical debt in a register with evidence and a decision for each item. Use for debt reviews, sprint or release planning, after incidents, or when a change knowingly adds debt.
+metadata:
+  model-class: standard
 ---
 
 # Tech Debt Review

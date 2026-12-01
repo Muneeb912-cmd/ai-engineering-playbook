@@ -11,10 +11,27 @@ Optimize for **verified progress per unit of effort** — not for the fewest cal
 - Plan proportionally — no essays for tiny fixes.
 - Batch independent reads and compatible edits; keep edits reviewable.
 
-## Models and agents
-- Use the fastest/cheapest model or mode that can reliably do the step. Escalate for complexity, ambiguity, security, architecture, or repeated failure.
-- Don't assume model tiers have identical capabilities or pricing.
-- Spawn parallel agents only when work is genuinely independent and the environment supports it.
+## Models, effort, and agents
+Aim for the least **usage per verified result**. Retries, rework, handoffs, and lost cache count, not only price per token. Procedure: [`skills/model-routing`](../skills/model-routing/SKILL.md).
+
+Roles and skills name a **model class** in their `metadata`. Classes are about models; [task-size tiers](../AGENTS.md#task-size-tiers) (XS–L) are about work.
+
+| Class | Use for |
+|---|---|
+| `light` | Fast, low-cost: search, logs, summaries, and other work that is cheap to check |
+| `standard` | The everyday workhorse: implementation, tests, most reviews |
+| `deep` | The strongest reasoning model included in the plan: architecture, security, hard problems |
+| `frontier` | The most capable model available, often billed extra. Nothing defaults to it; ask first |
+
+- **A class is not a reason to spawn.** It applies when a step runs as its own agent. Work that stays in the main conversation stays on its model.
+- **Delegate only when it pays:** a short brief, a result that is cheap to check, and bulk or noisy output, independent pieces, or a need for fresh eyes. Every new agent rebuilds its context. Run agents in parallel only when their work is independent.
+- **Choose the main model when the task starts.** Switching mid-task can discard the prompt cache. Get a different class through a subagent, or switch at a natural break.
+- **Tune effort before changing model** where the tool allows it, and check whether the change keeps the cache.
+- **Escalate on evidence:** after repeated failure, and after ruling out missing context or a broken environment. Hand over what was tried.
+- **L / Risky tasks:** plan and review at `deep`.
+- **Floors hold.** Work marked `model-floor` (security) is never lowered to save usage. If the platform can't meet a floor, say so.
+- **Spending needs consent.** Don't select a model or mode that bills extra without approval.
+- Don't assume models in a class are equal across tools. Names and plans change: confirm what is available and never invent a model ID.
 
 ## Failures
 - No retry loops. After a failure: read the error, change the approach, retry only with a reason.

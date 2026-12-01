@@ -5,6 +5,7 @@
 - **Single AI?** Play the roles in sequence — switch "hats" explicitly (e.g. "Now reviewing as Security Reviewer").
 - **Multi-agent?** Assign roles to separate agents; the Orchestrator coordinates handoffs.
 - **All roles obey [`AGENTS.md`](../AGENTS.md).** A role never overrides safety, security, or honesty rules.
+- **Each role names its model class** and effort in its front matter. `run-as: subagent` marks roles worth running as separate agents; see [model routing](../docs/MODEL-ROUTING.md).
 
 | # | Role | Owns stage | File |
 |---|---|---|---|

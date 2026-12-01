@@ -1,6 +1,8 @@
 ---
 name: implementation-loop
 description: A tight edit → check → review loop for making focused, convention-following code changes. Use whenever writing or modifying code.
+metadata:
+  model-class: standard
 ---
 
 # Implementation Loop

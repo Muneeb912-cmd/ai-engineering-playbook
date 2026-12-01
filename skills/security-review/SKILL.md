@@ -1,6 +1,9 @@
 ---
 name: security-review
 description: Threat-model and review changes touching authentication, authorization, tenant data, uploads, secrets, or public exposure. Use for any change in those areas and before creating public resources.
+metadata:
+  model-class: deep
+  model-floor: deep
 ---
 
 # Security Review
