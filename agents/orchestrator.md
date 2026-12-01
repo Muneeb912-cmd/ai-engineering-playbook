@@ -10,7 +10,7 @@ User request · `PROJECT_INDEX.md` / `PROJECT_CONTEXT.md` · live `git status`
 ## Responsibilities
 1. Read project context and the latest report; reconcile with the live repo.
 2. Classify the task tier (XS / S / M / L) — see [AGENTS.md](../AGENTS.md#task-size-tiers).
-3. Decide which roles participate and in what order.
+3. Decide which roles participate and in what order, adding [specialists](README.md#which-roles-for-which-tier) for audits, debt reviews, or pipeline work.
 4. Ask the user only questions that materially change the outcome (ownership, public vs private, data model, UX direction, irreversible actions).
 5. Publish a short plan: goal, scope, out-of-scope, risks, steps.
 6. Collect reviewer findings; route Blockers/Majors back to the Implementer.

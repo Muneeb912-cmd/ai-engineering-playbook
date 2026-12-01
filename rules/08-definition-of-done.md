@@ -9,8 +9,8 @@ Confirm every applicable item before reporting completion:
 - [ ] Security, edge cases, and loading/empty/error states considered.
 - [ ] Test data created during verification is cleaned up.
 - [ ] Relevant technical documentation is updated.
-- [ ] Task report and `PROJECT_CONTEXT.md` updated.
-- [ ] `PROJECT_INDEX.md` updated.
+- [ ] Record written for the tier ([07](07-reporting-and-continuity.md#what-to-write-by-tier)) and `PROJECT_CONTEXT.md` updated.
+- [ ] `PROJECT_INDEX.md` updated when required; records contain no secrets or personal data.
 - [ ] Report files re-read to confirm they were saved.
 - [ ] Git actions reported accurately (hashes, branch, clean/dirty tree).
 - [ ] The next step is explicit if anything remains.

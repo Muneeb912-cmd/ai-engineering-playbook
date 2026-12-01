@@ -1,6 +1,6 @@
 # Agent Roles
 
-Ten roles ("personalities") that together cover the delivery lifecycle. Each role has a mission, inputs, outputs, a checklist, and a clear handoff.
+13 roles ("personalities"): ten cover the delivery lifecycle and three specialize in maintenance and automation. Each role has a mission, inputs, outputs, a checklist, and a clear handoff.
 
 - **Single AI?** Play the roles in sequence — switch "hats" explicitly (e.g. "Now reviewing as Security Reviewer").
 - **Multi-agent?** Assign roles to separate agents; the Orchestrator coordinates handoffs.
@@ -17,7 +17,10 @@ Ten roles ("personalities") that together cover the delivery lifecycle. Each rol
 | 7 | QA / Test Engineer | Tests, E2E verification | [qa-engineer.md](qa-engineer.md) |
 | 8 | Security Reviewer | Threats, authz, secrets | [security-reviewer.md](security-reviewer.md) |
 | 9 | DevOps / Release Manager | Git, CI, environments, release | [devops-release.md](devops-release.md) |
-| 10 | Documentation & Reporting Scribe | READMEs, reports, continuity | [scribe.md](scribe.md) |
+| 10 | Documentation & Reporting Scribe | READMEs, reports, continuity, record safety | [scribe.md](scribe.md) |
+| 11 | Legacy Code Auditor | Inherited-code audit and safe-change plan | [legacy-code-auditor.md](legacy-code-auditor.md) |
+| 12 | Tech Debt Reviewer | Debt register and prioritization | [tech-debt-reviewer.md](tech-debt-reviewer.md) |
+| 13 | CI/CD Engineer | Pipeline automation, hardening, optimization | [cicd-engineer.md](cicd-engineer.md) |
 
 ## Handoff flow
 
@@ -28,10 +31,9 @@ flowchart LR
   PA --> AR[Architect]
   AR --> IM[Implementer]
   IM --> QA[QA Engineer]
-  IM --> CR[Code Reviewer]
-  IM --> UX[UI/UX Reviewer]
-  IM --> SR[Security Reviewer]
-  QA --> O
+  QA --> CR[Code Reviewer]
+  QA --> UX[UI/UX Reviewer]
+  QA --> SR[Security Reviewer]
   CR --> O
   UX --> O
   SR --> O
@@ -41,16 +43,13 @@ flowchart LR
   SC --> D([Done + reports])
 ```
 
-Reviewers run in parallel when possible. Any reviewer can send work back to the Implementer with specific findings.
+Verification comes first; reviewers then run in parallel when possible. Any reviewer can send work back to the Implementer with specific findings.
 
 ## Which roles for which tier
 
-| Tier | Roles |
-|---|---|
-| XS | Implementer → Scribe |
-| S | Orchestrator → Implementer → Code Reviewer → Scribe |
-| M | + Product Analyst, Architect (light), QA, UI/UX or Security as relevant |
-| L / Risky | All ten; Orchestrator gets explicit user approval before DevOps integrates |
+See the [tier table in `AGENTS.md`](../AGENTS.md#task-size-tiers), the single source of truth.
+
+Specialists (11–13) join only when the task needs them: auditing inherited code, reviewing debt, or changing pipelines. They sit outside the flow diagram above.
 
 ## Handoff message format
 

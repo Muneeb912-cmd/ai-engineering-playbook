@@ -1,6 +1,7 @@
 # <Project Name> — Project Context
 
 > Durable handoff source. Keep it concise and current. Facts are verified; assumptions are labeled.
+> Store privately. No secrets, credentials, or personal data (playbook rule 07, "Safe storage").
 > Last updated: YYYY-MM-DD
 
 ## Purpose
@@ -30,7 +31,10 @@ Setup: link to README / setup docs.
 - [ ] Upcoming milestone
 
 ## Known bugs & technical debt
-- …
+- … (link `TECH_DEBT_REGISTER.md` if used)
+
+## Small changes (completed XS, last 10)
+- YYYY-MM-DD — change — check and observed result
 
 ## Pending tasks (priority order)
 1. …

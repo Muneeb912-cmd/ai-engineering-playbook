@@ -15,6 +15,20 @@ Skills are repeatable procedures an agent loads **when the task calls for them**
 | [git-workflow](git-workflow/SKILL.md) | Committing, pushing, PRs, repo creation | DevOps / Release |
 | [local-environment](local-environment/SKILL.md) | Starting/restarting DBs, APIs, dev servers | DevOps / Release |
 | [progress-reporting](progress-reporting/SKILL.md) | End of every task | Scribe |
+| [secrets-management](secrets-management/SKILL.md) | Storing, scanning, rotating, or leaked secrets | Security Reviewer, CI/CD Engineer |
+| [supply-chain-security](supply-chain-security/SKILL.md) | Dependencies, advisories, periodic security posture | Security Reviewer, Tech Debt Reviewer |
+| [code-hardening](code-hardening/SKILL.md) | Obfuscating and hardening release builds | Security Reviewer, DevOps / Release |
+| [incident-response](incident-response/SKILL.md) | Suspected breach or serious production failure | Security Reviewer, Orchestrator |
+| [safe-record-keeping](safe-record-keeping/SKILL.md) | Storing, protecting, or sharing records | Scribe, Security Reviewer |
+| [clean-code](clean-code/SKILL.md) | Writing lean code, cleanup, refactoring | Implementer, Code Reviewer |
+| [legacy-code-audit](legacy-code-audit/SKILL.md) | Auditing inherited or untested code | Legacy Code Auditor, Architect |
+| [tech-debt-review](tech-debt-review/SKILL.md) | Scoring and prioritizing technical debt | Tech Debt Reviewer |
+| [cicd-pipeline](cicd-pipeline/SKILL.md) | Building, securing, or speeding up CI/CD | CI/CD Engineer |
+| [testing-strategy](testing-strategy/SKILL.md) | Planning or repairing tests | QA, Implementer |
+| [api-design](api-design/SKILL.md) | Adding or changing contracts | Architect, Implementer |
+| [performance](performance/SKILL.md) | Slowness, cost, or scale | Implementer, Architect |
+| [observability-operations](observability-operations/SKILL.md) | Production visibility and recovery | DevOps / Release, Architect |
+| [data-privacy](data-privacy/SKILL.md) | Personal data handling | Security Reviewer, Product Analyst |
 
 ## Writing a new skill
 

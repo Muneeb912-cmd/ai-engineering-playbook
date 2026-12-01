@@ -14,10 +14,17 @@ description: Threat-model and review changes touching authentication, authorizat
 6. **Public exposure gate:** new public repo/endpoint/bucket/link → confirm owner and visibility with the user; check nothing private is included.
 7. **Record** findings with severity and a one-line exploit scenario.
 
-## Quick secret scan (adapt to your shell)
+## Secret scan
+Never print matched values: terminal output ends up in transcripts, logs, and reports.
+
+Prefer a dedicated scanner with redaction, e.g. `gitleaks git --pre-commit --staged --redact`. Without one, list only the staged files whose changes match, then inspect them privately:
 ```
-git diff --cached | grep -nEi "(api[_-]?key|secret|token|password|private[_-]?key|BEGIN [A-Z ]*PRIVATE KEY)"
+git diff --cached --name-only -i -G"(api[_-]?key|secret|token|password|private[_-]?key|BEGIN [A-Z ]*PRIVATE KEY)"
 ```
+The fallback also flags removed lines and misses secrets without these words. A clean result is not proof.
+
+## Related
+[secrets-management](../secrets-management/SKILL.md) · [supply-chain-security](../supply-chain-security/SKILL.md) · [code-hardening](../code-hardening/SKILL.md) · [incident-response](../incident-response/SKILL.md) · [rule 12](../../rules/12-secrets-supply-chain-and-hardening.md)
 
 ## Pitfalls
 - Trusting client-side role checks.

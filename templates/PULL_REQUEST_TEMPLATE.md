@@ -25,4 +25,4 @@
 - [ ] No secrets, artifacts, or line-ending noise
 - [ ] Tests added/updated; none weakened
 - [ ] Docs updated
-- [ ] Task report written
+- [ ] Task record written for the tier and kept private
