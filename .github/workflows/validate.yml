@@ -21,3 +21,8 @@ jobs:
         with:
           persist-credentials: false
       - run: node scripts/validate.mjs
+      - name: Generate subagent files for every platform
+        run: |
+          for platform in claude-code codex cursor copilot; do
+            node scripts/sync-agents.mjs --platform "$platform" --out "$RUNNER_TEMP/$platform"
+          done
