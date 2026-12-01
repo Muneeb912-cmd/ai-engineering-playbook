@@ -1,0 +1,10 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private records must never be committed to this public repository
+REPORT_PENDING_*.md
+reports/

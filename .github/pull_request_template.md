@@ -11,6 +11,6 @@
 
 ## Checklist
 - [ ] Follows [AGENTS.md](../AGENTS.md) and the relevant role/skill files
-- [ ] Links and examples checked
+- [ ] `node scripts/validate.mjs` passes; examples checked
 - [ ] No secrets, personal data, or project-private details
 - [ ] CHANGELOG updated
