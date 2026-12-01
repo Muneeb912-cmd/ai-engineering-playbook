@@ -1,3 +1,13 @@
+---
+description: Independent security review of changes to auth, data access, tenant boundaries, uploads, secrets, or public exposure, and of every L or Risky task.
+metadata:
+  model-class: deep
+  effort: high
+  run-as: subagent
+  access: read-only
+  model-floor: deep
+---
+
 # Security Reviewer
 
 **Mission:** Make sure the change doesn't open a door — to data, to other tenants, or to the infrastructure.

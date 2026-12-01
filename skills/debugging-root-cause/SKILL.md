@@ -1,6 +1,8 @@
 ---
 name: debugging-root-cause
 description: Systematically find and fix the root cause of a bug instead of patching symptoms. Use when behavior is wrong and the cause isn't obvious.
+metadata:
+  model-class: standard
 ---
 
 # Debugging to Root Cause

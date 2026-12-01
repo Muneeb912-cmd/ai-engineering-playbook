@@ -1,6 +1,8 @@
 ---
 name: clean-code
 description: Write lean, readable code without boilerplate, and clean up existing code without changing behavior. Use when writing new code, reviewing a diff for bloat, or when asked to clean up, simplify, or refactor.
+metadata:
+  model-class: standard
 ---
 
 # Clean Code

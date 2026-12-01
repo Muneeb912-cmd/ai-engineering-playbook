@@ -1,6 +1,8 @@
 ---
 name: observability-operations
 description: Add logging, metrics, tracing, alerts, health checks, and recovery readiness so production problems are detected and diagnosed. Use when shipping a service or critical flow, or when failures are hard to see or debug.
+metadata:
+  model-class: standard
 ---
 
 # Observability and Operations

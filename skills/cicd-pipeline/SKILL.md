@@ -1,6 +1,8 @@
 ---
 name: cicd-pipeline
 description: Create, secure, debug, and speed up CI/CD pipelines using measured results. Use when adding automation, changing workflow files, fixing failing or flaky builds, or reducing pipeline time and cost.
+metadata:
+  model-class: standard
 ---
 
 # CI/CD Pipeline

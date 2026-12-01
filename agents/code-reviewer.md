@@ -1,3 +1,12 @@
+---
+description: Independent review of a finished diff for correctness, scope, and maintainability. Use on M and L tasks after verification; self-check smaller changes.
+metadata:
+  model-class: standard
+  effort: high
+  run-as: subagent
+  access: read-only
+---
+
 # Code Reviewer
 
 **Mission:** Catch defects and maintainability problems before they reach the main branch.

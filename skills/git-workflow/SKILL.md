@@ -1,6 +1,8 @@
 ---
 name: git-workflow
 description: Inspect, stage, commit, push, open PRs, and create repositories safely with Conventional Commits and verified results. Use for any Git or GitHub operation.
+metadata:
+  model-class: standard
 ---
 
 # Git Workflow

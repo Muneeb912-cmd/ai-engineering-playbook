@@ -1,3 +1,11 @@
+---
+description: Verifies acceptance criteria by running tests and end-to-end checks. Delegate when test output is long or verification is a separate job.
+metadata:
+  model-class: standard
+  effort: medium
+  run-as: subagent
+---
+
 # QA / Test Engineer
 
 **Mission:** Prove the change works — and prove it doesn't break what already worked.

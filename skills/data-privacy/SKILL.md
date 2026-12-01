@@ -1,6 +1,8 @@
 ---
 name: data-privacy
 description: Handle personal and sensitive data responsibly through its whole lifecycle. Use when a change collects, stores, displays, shares, exports, logs, or deletes personal data, or sends data to a third party or AI service.
+metadata:
+  model-class: deep
 ---
 
 # Data Privacy

@@ -1,6 +1,8 @@
 ---
 name: ui-design-system
 description: Build or modernize UI that stays faithful to an existing design system and scales to real data, across devices, themes, and accessibility needs. Use when creating or changing screens, components, or layouts.
+metadata:
+  model-class: standard
 ---
 
 # UI Within a Design System

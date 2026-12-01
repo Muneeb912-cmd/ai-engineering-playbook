@@ -1,6 +1,8 @@
 ---
 name: local-environment
 description: Start, health-check, and recover local development stacks (databases, API servers, web dev servers, mobile bundlers) reliably across restarts. Use when a task needs running services or after a machine/agent restart.
+metadata:
+  model-class: light
 ---
 
 # Local Environment

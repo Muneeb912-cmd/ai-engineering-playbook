@@ -1,6 +1,8 @@
 ---
 name: legacy-code-audit
 description: Audit and review inherited, undocumented, or poorly tested code to map behavior, find risks, and plan safe changes. Use before taking over, modernizing, migrating, or heavily changing legacy code.
+metadata:
+  model-class: deep
 ---
 
 # Legacy Code Audit

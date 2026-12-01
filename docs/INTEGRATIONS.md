@@ -9,7 +9,7 @@ The playbook is plain Markdown so it works with any assistant. The core idea: **
 Option A — copy into its own folder, so your project's `AGENTS.md` and `docs/` aren't overwritten:
 ```
 mkdir -p <your-repo>/.playbook
-cp -r ai-engineering-playbook/{AGENTS.md,rules,agents,skills,templates,docs} <your-repo>/.playbook/
+cp -r ai-engineering-playbook/{AGENTS.md,rules,agents,skills,templates,docs,scripts} <your-repo>/.playbook/
 ```
 
 Option B — submodule (keeps it updatable):
@@ -41,6 +41,14 @@ REPORTS_ROOT = <path>    # e.g. ~/reports; keep it out of public repos
 ```
 Read [safe storage](../rules/07-reporting-and-continuity.md#safe-storage) before choosing. Templates are in [`templates/`](../templates/).
 
+## Per-role models
+
+Instructions alone can't change which model runs. Native subagent files can. From your project root:
+```
+node .playbook/scripts/sync-agents.mjs --platform claude-code --dry-run
+```
+Supported platforms, overrides, and manual setup for other tools: [MODEL-ROUTING.md](MODEL-ROUTING.md).
+
 ## Enforce what matters
 
 Instructions can be ignored. Back the important ones with controls the assistant can't talk its way past:
@@ -51,6 +59,7 @@ Instructions can be ignored. Back the important ones with controls the assistant
 | No unapproved push or merge | Branch protection with required review; limited agent credentials |
 | Checks must pass | Required CI status checks |
 | No destructive commands | The tool's permission settings or a sandbox |
+| No surprise model spend | Plan spend limits; an organization model allowlist where offered |
 | Trusted dependencies | Lockfile installs, dependency alerts, review of manifest changes |
 | No private records in public | Records outside the repo; `.gitignore` as a backstop |
 

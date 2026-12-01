@@ -2,6 +2,20 @@
 
 All notable changes to this playbook are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Model routing: `light`, `standard`, and `deep` model classes (plus approval-only `frontier`), declared in every role's and skill's front matter, with floors for security work.
+- Skill `model-routing`: platform and model detection, delegation test, escalation ladder.
+- `docs/MODEL-ROUTING.md`: setup and dated platform facts for Claude Code, Codex, Cursor, Copilot, Antigravity, and Gemini CLI.
+- `scripts/sync-agents.mjs`: writes native subagent files for Claude Code, Codex, Cursor, and Copilot; for Claude Code it also runs `Explore` on the light model.
+- Behavior eval scenarios 11–14 for routing (not yet run).
+- Validator checks for routing metadata, the routing overview table, and platform settings; CI smoke test for the generator.
+
+### Changed
+- Rule 03 replaces "use the cheapest capable model" with routing rules that count delegation overhead and prompt-cache loss.
+- Copy installation includes `scripts/`.
+
 ## [1.1.0] — 2026-12-01
 
 ### Added

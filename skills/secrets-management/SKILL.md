@@ -1,6 +1,8 @@
 ---
 name: secrets-management
 description: Set up, scan for, rotate, and clean up secrets such as API keys, tokens, passwords, and certificates. Use when adding configuration or credentials, preparing a repo to be shared or made public, or when a secret may have leaked.
+metadata:
+  model-class: deep
 ---
 
 # Secrets Management

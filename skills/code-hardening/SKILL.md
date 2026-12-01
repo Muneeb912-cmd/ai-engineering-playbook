@@ -1,6 +1,8 @@
 ---
 name: code-hardening
 description: Harden shipped mobile, desktop, and web builds with minification, code obfuscation, and release checks to slow reverse engineering of your own application. Use when preparing a release of client-side code or when asked to obfuscate or protect code.
+metadata:
+  model-class: standard
 ---
 
 # Code Obfuscation and Release Hardening

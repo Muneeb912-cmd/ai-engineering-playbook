@@ -1,6 +1,8 @@
 ---
 name: codebase-reconnaissance
 description: Efficiently learn the parts of a repository needed for a task — stack, structure, conventions, tests — without reading everything. Use when entering an unfamiliar repo or module.
+metadata:
+  model-class: light
 ---
 
 # Codebase Reconnaissance
