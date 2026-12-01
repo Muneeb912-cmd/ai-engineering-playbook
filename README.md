@@ -1,7 +1,7 @@
 # AI Engineering Playbook
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v1.0.0-ff5b22.svg)](https://github.com/Muneeb912-cmd/ai-engineering-playbook/releases)
+[![Release](https://img.shields.io/badge/release-v1.1.0-ff5b22.svg)](https://github.com/Muneeb912-cmd/ai-engineering-playbook/releases)
 [![AGENTS.md](https://img.shields.io/badge/standard-AGENTS.md-121317.svg)](AGENTS.md)
 [![Agent Roles](https://img.shields.io/badge/agent%20roles-13-2563eb.svg)](agents/README.md)
 [![Skills](https://img.shields.io/badge/SKILL.md%20workflows-25-16a34a.svg)](skills/README.md)
