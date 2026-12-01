@@ -24,7 +24,7 @@ Examples:
 2. Stage by explicit path. Never `git add .` when unrelated or sensitive files could be present.
 3. `git diff --cached` — review what will be committed.
 4. Check for: secrets, generated artifacts (`dist/`, build outputs), debug code, unrelated edits.
-5. Check for **line-ending-only churn** (`git diff --ignore-all-space --stat`). Restore files with no real content change instead of committing noise.
+5. Check for **line-ending-only churn**: a file listed by `git diff --stat` but not by `git diff --ignore-cr-at-eol --stat` differs only in line endings. Keep it out of the commit. Restoring it discards the working copy, so do that only for churn you created, or with approval. Don't use `--ignore-all-space` for this: it also hides indentation changes that alter behavior (Python, YAML).
 6. Run the relevant checks (see [06](06-verification.md)).
 
 ## Authorization

@@ -28,5 +28,8 @@ Commit list (hash + message) · push range · PR link · environment status (ser
 - [ ] Working tree clean after push (or remaining changes explained)
 - [ ] Hashes reported only from observed output
 
+## Boundary
+Building, hardening, or speeding up the pipeline itself belongs to the [CI/CD Engineer](cicd-engineer.md).
+
 ## Hands off to
 Scribe

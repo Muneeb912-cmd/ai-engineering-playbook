@@ -8,7 +8,7 @@ Lessons from real multi-repo work (mobile app + API + web portal) that shaped th
 - **Use the platform's shell correctly.** PowerShell quoting differs from bash; for multi-line scripts pipe a here-string into `node --input-type=module` rather than fighting nested quotes.
 
 ## Git
-- **Line endings create fake diffs.** Generated files and cross-platform edits can show as modified with no real change. Check `git diff --ignore-all-space --stat`, restore no-op files, and add a `.gitattributes` to normalize.
+- **Line endings create fake diffs.** Generated files and cross-platform edits can show as modified with no real change. Compare `git diff --stat` with `git diff --ignore-cr-at-eol --stat`, keep no-op files out of commits (see [04](04-git-and-commits.md#before-every-commit)), and add a `.gitattributes` to normalize.
 - **Split commits by concern** (layout fix / feature A / feature B) — it makes review and revert trivial.
 - **Report exact ranges** (`845a1b2..4c3ac18`), not "pushed successfully".
 

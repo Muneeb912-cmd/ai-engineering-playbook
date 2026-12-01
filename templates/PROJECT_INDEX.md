@@ -1,7 +1,7 @@
 # Central Project Index
 
-> File location: `<REPORTS_ROOT>/PROJECT_INDEX.md` (e.g. `G:\Reports\PROJECT_INDEX.md`)
-> Update whenever a task report or project context changes.
+> File location: `<REPORTS_ROOT>/PROJECT_INDEX.md` (e.g. `~/reports/PROJECT_INDEX.md`)
+> Update after a task report, or when a project's status or next action changes. Store privately.
 
 | Project | Status | Context file | Latest task report | Next action | Last updated |
 |---|---|---|---|---|---|

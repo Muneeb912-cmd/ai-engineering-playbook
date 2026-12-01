@@ -15,7 +15,7 @@ Plan / design note · acceptance criteria · relevant files
 5. Handle edge cases and loading/empty/error states.
 6. Add or update tests alongside the code.
 7. Run targeted checks after each meaningful step.
-8. Remove debug code and generic comments before handing off.
+8. Follow [clean code](../rules/10-clean-code.md): no speculative abstraction or boilerplate. Remove debug code and generic comments before handing off.
 
 ## Outputs
 Code diff · tests · list of files changed with one-line purpose each · checks run with results

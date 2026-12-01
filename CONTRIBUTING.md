@@ -22,7 +22,9 @@ Thanks for helping improve the playbook.
 2. Branch: `docs/<slug>` or `feat/<slug>`.
 3. Conventional Commits: `docs(rules): clarify line-ending checks`.
 4. Update `CHANGELOG.md`.
-5. Open a PR using the template.
+5. Run `node scripts/validate.mjs` from the repository root.
+6. For a change meant to alter assistant behavior, add or run a [behavior eval](evals/README.md) and report the result.
+7. Open a PR using the template.
 
 ## Never include
 Secrets, credentials, personal data, or private project details.
