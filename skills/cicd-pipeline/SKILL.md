@@ -29,7 +29,7 @@ Standard: [rules/11](../../rules/11-ci-cd.md). Examples use GitHub Actions terms
 3. **Re-measure** and report before → after. Keep full runs on the main branch or a schedule if PRs run a subset.
 
 ## Fix a failing or flaky pipeline
-Read the first real error → reproduce locally → compare runner and local versions → fix the cause. Quarantine a flaky test only with an owner and a tracked item; retries hide, they don't fix.
+Read the first real error → reproduce locally → compare runner and local versions → fix the cause. Failures that only show on the host: image names that must be lowercase, tags built from a pull-request ref (`3/merge` contains `/`), and a runner whose default toolchain is older than the project needs (pin it). "Job was not acquired by Runner" is a capacity problem: re-run the failed jobs, don't edit code. Quarantine a flaky test only with an owner and a tracked item; retries hide, they don't fix.
 
 ## Checks
 - A broken change actually fails the pipeline.
