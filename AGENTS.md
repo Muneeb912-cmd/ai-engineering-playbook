@@ -67,6 +67,7 @@ Size these by the same tiers.
 | Collect, share, or delete personal data | [data-privacy](skills/data-privacy/SKILL.md) | [05](rules/05-security-and-architecture.md) |
 | Set up or protect records | [safe-record-keeping](skills/safe-record-keeping/SKILL.md) | [07](rules/07-reporting-and-continuity.md) |
 | Choose models, set up per-role models, or cut usage | [model-routing](skills/model-routing/SKILL.md) | [03](rules/03-efficient-usage.md) |
+| Prepare an app or service for release, or set up environments (always L) | [production-readiness](skills/production-readiness/SKILL.md) | [09](rules/09-field-notes.md#production-readiness) |
 
 ## Final response contract
 

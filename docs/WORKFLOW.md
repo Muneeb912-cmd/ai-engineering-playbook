@@ -49,7 +49,7 @@ Intake (read the screenshot carefully) → locate component → fix cause (not s
 Inspect (`status`, `branch -vv`, `remote -v`, `fetch`, `diff`) → run checks → stage by path, drop noise → scoped commits → push → verify clean → report.
 
 ### Release (L)
-Everything above + changelog, version bump, migration plan, rollback plan, explicit user approval before deploy.
+Everything above + changelog, version bump, migration plan, rollback plan, explicit user approval before deploy. For a first release or a new environment, start with `production-readiness`.
 
 ### Legacy code audit (M–L)
 Intake (what decision does it inform?) → `legacy-code-audit`, read-only: baseline → map → hotspots → findings → [audit report](../templates/AUDIT_REPORT.md) → store privately → user decides. Fixes are separate tasks.

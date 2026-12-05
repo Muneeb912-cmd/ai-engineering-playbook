@@ -14,7 +14,7 @@ Use each model where it gives a verified result for the least usage. The rules a
 | Class | Roles | Skills |
 |---|---|---|
 | `light` | scribe | codebase-reconnaissance, local-environment, progress-reporting |
-| `standard` | orchestrator, product-analyst, implementer, ui-ux-reviewer, code-reviewer, qa-engineer, devops-release, tech-debt-reviewer, cicd-engineer | task-intake-and-planning, resume-and-handoff, implementation-loop, debugging-root-cause, verification-and-self-review, ui-design-system, git-workflow, supply-chain-security, code-hardening, safe-record-keeping, clean-code, tech-debt-review, cicd-pipeline, testing-strategy, performance, observability-operations, model-routing |
+| `standard` | orchestrator, product-analyst, implementer, ui-ux-reviewer, code-reviewer, qa-engineer, devops-release, tech-debt-reviewer, cicd-engineer | task-intake-and-planning, resume-and-handoff, implementation-loop, debugging-root-cause, verification-and-self-review, ui-design-system, git-workflow, supply-chain-security, code-hardening, safe-record-keeping, clean-code, tech-debt-review, cicd-pipeline, testing-strategy, performance, observability-operations, model-routing, production-readiness |
 | `deep` | architect, security-reviewer, legacy-code-auditor | security-review, secrets-management, incident-response, legacy-code-audit, api-design, data-privacy |
 
 Security floors (`model-floor: deep`): the `security-reviewer` role and the `security-review` and `incident-response` skills.
