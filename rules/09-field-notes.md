@@ -2,6 +2,11 @@
 
 Lessons from real multi-repo work (mobile app + API + web portal) that shaped this playbook. They are examples, not laws — adapt them.
 
+## Adoption
+- **Installed is not loaded.** A submodule with no root instruction file pointing at it changes nothing, and nothing warns you. After setup, [check that it loads](../docs/INTEGRATIONS.md#check-that-it-loads).
+- **Frameworks write agent files too.** Next.js and Expo add their own `AGENTS.md` / `CLAUDE.md`, sometimes only in a subfolder. Keep their version notes and add the playbook pointer to the root file, outside any generated block.
+- **Context written before adoption goes stale.** An existing context document can describe a schema or a "latest commit" from months ago. On the first task, reconcile it with the repo and date what you checked.
+
 ## Environment
 - **Run long-lived services as daemons.** On Windows especially, a database or dev server started inside a short-lived shell command may be killed when that command exits. Start Postgres, API servers, Vite, and Metro as background processes and health-check them (`/health`, port probe) before testing.
 - **After a machine or agent restart, re-verify the stack** instead of assuming it's still up. Databases may run crash recovery before accepting connections — wait for "ready", don't hammer it.
