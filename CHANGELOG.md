@@ -2,7 +2,7 @@
 
 All notable changes to this playbook are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [1.2.0] — 2026-12-13
 
 ### Added
 - Model routing: `light`, `standard`, and `deep` model classes (plus approval-only `frontier`), declared in every role's and skill's front matter, with floors for security work.
@@ -11,7 +11,6 @@ All notable changes to this playbook are documented here. Format follows [Keep a
 - `scripts/sync-agents.mjs`: writes native subagent files for Claude Code, Codex, Cursor, and Copilot; for Claude Code it also runs `Explore` on the light model.
 - Behavior eval scenarios 11–14 for routing (not yet run).
 - Validator checks for routing metadata, the routing overview table, and platform settings; CI smoke test for the generator.
-
 - Setup guidance for adopting the playbook in an existing project: initializing the submodule in fresh clones, framework-managed and nested instruction files, a "Conflicts with the playbook" section, and a check that the tool actually loads the playbook.
 - Field notes on adoption.
 
