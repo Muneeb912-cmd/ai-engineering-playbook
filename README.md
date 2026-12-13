@@ -82,16 +82,24 @@ Using cheaper models everywhere isn't automatically cheaper. Switching the main 
 git submodule add https://github.com/Muneeb912-cmd/ai-engineering-playbook .playbook
 ```
 
-Then create a short `AGENTS.md` (or `CLAUDE.md` / `GEMINI.md`) in your repository root:
+Fresh clones of your repository then need `git clone --recurse-submodules` or `git submodule update --init`; say so in your README.
+
+Then create a short `AGENTS.md` in your repository root, or add these lines to the one you have:
 
 ```markdown
 Follow `.playbook/AGENTS.md` for all engineering, Git, verification, and reporting rules.
+If `.playbook/AGENTS.md` is missing or empty, say so before starting work; don't proceed as if you had read it.
 Set `REPORTS_ROOT = ~/reports` (keep records out of public repositories; see rule 07).
 
 ## Project-Specific Rules
 - Stack: ...
 - Build / Test commands: ...
+
+## Conflicts with the playbook
+- None yet.
 ```
+
+For Claude Code, add a `CLAUDE.md` containing `@AGENTS.md` and `@.playbook/AGENTS.md`, so both load at session start. Then [check that your tool loads it](docs/INTEGRATIONS.md#check-that-it-loads): adding the submodule alone changes nothing.
 
 ### Option B — Copy Directly Into Your Project
 
@@ -101,14 +109,14 @@ mkdir -p /path/to/your-repo/.playbook
 cp -r ai-engineering-playbook/{AGENTS.md,rules,agents,skills,templates,docs,scripts} /path/to/your-repo/.playbook/
 ```
 
-Then add the same short root instruction file as in Option A.
+Then add the same short root instruction file as in Option A, and [check that it loads](docs/INTEGRATIONS.md#check-that-it-loads).
 
 ### Tool-Specific Setup
 
 | AI Coding Assistant | Instruction File | Setup Guide |
 |---|---|---|
 | **OpenAI Codex / AGENTS.md tools** | `AGENTS.md` | Copy or point directly to [AGENTS.md](AGENTS.md) |
-| **Claude Code** | `CLAUDE.md` | Add `@.playbook/AGENTS.md`; read the [skills note](docs/INTEGRATIONS.md#2-wire-it-into-your-tool) before copying skills |
+| **Claude Code** | `CLAUDE.md` | Add `@AGENTS.md` and `@.playbook/AGENTS.md`; read the [skills note](docs/INTEGRATIONS.md#2-wire-it-into-your-tool) before copying skills |
 | **Cursor** | `AGENTS.md` or `.cursor/rules/*.mdc` | Works directly with root `AGENTS.md` or scoped `.mdc` rules |
 | **GitHub Copilot** | `.github/copilot-instructions.md` | Paste the 10 non-negotiables and link `AGENTS.md` |
 | **Gemini CLI** | `GEMINI.md` | Point to `AGENTS.md` and `rules/` |

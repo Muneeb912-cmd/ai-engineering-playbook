@@ -6,24 +6,49 @@ The playbook is plain Markdown so it works with any assistant. The core idea: **
 
 ## 1. Add it to a project
 
-Option A — copy into its own folder, so your project's `AGENTS.md` and `docs/` aren't overwritten:
+Option A — submodule (recommended, keeps it updatable):
+```
+git submodule add https://github.com/Muneeb912-cmd/ai-engineering-playbook .playbook
+```
+A plain `git clone` of your repository leaves `.playbook/` empty. Clone with `--recurse-submodules`, or run `git submodule update --init` afterwards, and say so in your README or contributing guide. Update on purpose with `git submodule update --remote .playbook`, then commit the new pin.
+
+Option B — copy into its own folder, so your project's `AGENTS.md` and `docs/` aren't overwritten:
 ```
 mkdir -p <your-repo>/.playbook
 cp -r ai-engineering-playbook/{AGENTS.md,rules,agents,skills,templates,docs,scripts} <your-repo>/.playbook/
 ```
 
-Option B — submodule (keeps it updatable):
+With either option, create a short root `AGENTS.md` (or add to your existing one):
+```markdown
+Follow `.playbook/AGENTS.md`. Project-specific rules below take precedence.
+If `.playbook/AGENTS.md` is missing or empty, say so before starting work; don't proceed as if you had read it.
+
+## Project-Specific Rules
+- ...
+
+## Conflicts with the playbook
+- None yet.
 ```
-git submodule add https://github.com/Muneeb912-cmd/ai-engineering-playbook .playbook
-```
-With either option, create a short root `AGENTS.md` (or add to your existing one) that says: *"Follow `.playbook/AGENTS.md`. Project-specific rules below take precedence."* and add your project rules underneath.
+Recording deliberate deviations under "Conflicts with the playbook" stops each new session from rediscovering them.
+
+### Instruction files a framework manages
+Some frameworks write their own agent instructions: recent Next.js versions keep a marked block in `AGENTS.md` and re-add it during `next dev`, and Expo project templates add `AGENTS.md` / `CLAUDE.md`. Keep those notes, since they are repository-specific rules about the framework version. Add your playbook lines **outside** the generated markers, and check that they survive the framework's next run.
+
+### Nested instruction files
+A `CLAUDE.md` or `AGENTS.md` inside a subfolder (for example `app/` in a monorepo) applies only when the tool works in that folder, and some tools never read it. The playbook pointer belongs in the **root** file.
+
+### Check that it loads
+Adding the submodule or the files does nothing until an instruction file your tool reads points at them. After setup:
+1. `git submodule status .playbook`: a leading `-` means the submodule isn't initialized.
+2. The root file your tool reads (see the table below) mentions `.playbook/AGENTS.md`, or imports it in Claude Code.
+3. Start a new session and ask which instruction files it loaded. The answer should include `.playbook/AGENTS.md`. With an import (Claude Code), it can list the ten non-negotiables without opening any file.
 
 ## 2. Wire it into your tool
 
 | Tool | Where instructions usually live | What to put there |
 |---|---|---|
 | Tools that read `AGENTS.md` (e.g. OpenAI Codex, Cursor, and others) | `AGENTS.md` at repo root | The playbook's `AGENTS.md` (+ project rules) |
-| Claude Code | `CLAUDE.md` | An import line, `@.playbook/AGENTS.md`; see the note below before copying skills |
+| Claude Code | `CLAUDE.md` | `@AGENTS.md` (your project rules) and `@.playbook/AGENTS.md`, so both load at session start; see the note below before copying skills |
 | Gemini CLI | `GEMINI.md` | A line pointing to `AGENTS.md` |
 | Google Antigravity | Global/workspace rules and skills directories | `AGENTS.md` content as a rule; copy `skills/*` into the skills directory |
 | GitHub Copilot | `.github/copilot-instructions.md` | Condensed non-negotiables + link to `AGENTS.md` |

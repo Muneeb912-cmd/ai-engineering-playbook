@@ -12,9 +12,17 @@ All notable changes to this playbook are documented here. Format follows [Keep a
 - Behavior eval scenarios 11–14 for routing (not yet run).
 - Validator checks for routing metadata, the routing overview table, and platform settings; CI smoke test for the generator.
 
+- Setup guidance for adopting the playbook in an existing project: initializing the submodule in fresh clones, framework-managed and nested instruction files, a "Conflicts with the playbook" section, and a check that the tool actually loads the playbook.
+- Field notes on adoption.
+
 ### Changed
+- Claude Code setup imports both the project's `AGENTS.md` and `.playbook/AGENTS.md`.
+- The root instruction snippet tells the assistant to say so when `.playbook/AGENTS.md` is missing instead of proceeding.
 - Rule 03 replaces "use the cheapest capable model" with routing rules that count delegation overhead and prompt-cache loss.
 - Copy installation includes `scripts/`.
+
+### Fixed
+- `docs/INTEGRATIONS.md` labeled the install options in the opposite order to the README.
 
 ## [1.1.0] — 2026-12-01
 
