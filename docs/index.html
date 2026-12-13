@@ -7,7 +7,7 @@
     <title>AI Engineering Playbook — Universal AGENTS.md, AI Coding Rules, 13 Agent Roles &amp; 26 SKILL.md Workflows</title>
     <meta
       name="description"
-      content="Tool-agnostic AGENTS.md, AI coding rules, 13 multi-agent roles (personalities), 26 SKILL.md workflows, and continuity templates for Claude Code, Cursor, GitHub Copilot, OpenAI Codex, Gemini CLI, Windsurf, and Google Antigravity."
+      content="Tool-agnostic AGENTS.md, AI coding rules, 13 multi-agent roles (personalities), 26 SKILL.md workflows, per-role model routing, and continuity templates for Claude Code, Cursor, GitHub Copilot, OpenAI Codex, Gemini CLI, Windsurf, and Google Antigravity."
     />
     <meta
       name="keywords"
@@ -32,7 +32,9 @@
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
         "name": "AI Engineering Playbook",
-        "description": "Tool-agnostic AGENTS.md, AI coding rules, 13 multi-agent roles, 26 SKILL.md workflows, and continuity templates for AI-assisted software development.",
+        "description": "Tool-agnostic AGENTS.md, AI coding rules, 13 multi-agent roles, 26 SKILL.md workflows, per-role model routing, and continuity templates for AI-assisted software development.",
+        "softwareVersion": "1.2.0",
+        "dateModified": "2026-12-13",
         "codeRepository": "https://github.com/Muneeb912-cmd/ai-engineering-playbook",
         "url": "https://muneeb912-cmd.github.io/ai-engineering-playbook/",
         "license": "https://opensource.org/licenses/MIT",
@@ -104,6 +106,10 @@
       .btn-primary { background: var(--accent); color: #fff; }
       .btn-ghost { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); }
       .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px; }
+      @media (min-width: 900px) {
+        .grid { grid-template-columns: repeat(3, 1fr); }
+        .card.wide { grid-column: span 2; }
+      }
       .card {
         background: var(--paper);
         border: 1px solid var(--line);
@@ -128,11 +134,11 @@
   <body>
     <main class="wrap">
       <section class="hero">
-        <div class="eyebrow">Open-Source · MIT License · Tool-Agnostic</div>
+        <div class="eyebrow"><a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/releases/tag/v1.2.0" style="color:inherit;text-decoration:none">v1.2.0</a> · Open-Source · MIT License · Tool-Agnostic</div>
         <h1>AI Engineering Playbook</h1>
         <p class="lead">
-          Universal <code>AGENTS.md</code>, practical AI coding rules,13 specialized multi-agent roles, 26 reusable
-          <code>SKILL.md</code> workflows, and cross-session continuity templates for Claude Code, Cursor, GitHub Copilot,
+          Universal <code>AGENTS.md</code>, practical AI coding rules, 13 specialized multi-agent roles, 26 reusable
+          <code>SKILL.md</code> workflows, per-role model routing, and cross-session continuity templates for Claude Code, Cursor, GitHub Copilot,
           OpenAI Codex, Gemini CLI, Windsurf, and Google Antigravity.
         </p>
         <div class="actions">
@@ -158,6 +164,11 @@
           <p>Repeatable procedures for task intake, reconnaissance, debugging, UI, security, Git, local stacks, legacy audits, tech debt, clean code, CI/CD, secrets, supply chain, code hardening, incident response, safe records, testing, APIs, performance, operations, privacy, and model routing.</p>
           <p style="margin-top:10px"><a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/tree/main/skills">Browse skills →</a></p>
         </article>
+        <article class="card wide">
+          <h2>Model Routing</h2>
+          <p>Each role and skill names the model class it needs: <code>light</code> for search and summaries, <code>standard</code> for implementation and most reviews, <code>deep</code> for architecture and security, and <code>frontier</code> only with your approval. A generator writes per-role subagent files for Claude Code, Codex, Cursor, and Copilot.</p>
+          <p style="margin-top:10px"><a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/blob/main/docs/MODEL-ROUTING.md">Read model routing →</a></p>
+        </article>
         <article class="card">
           <h2>7 Templates</h2>
           <p>Project context, task reports, central index, handoff briefs, pull requests, audit reports, and a tech debt register so no session starts from scratch.</p>
@@ -171,8 +182,21 @@
         <p>
           Point your tool's instruction file (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code>,
           <code>.cursor/rules</code>, or <code>.github/copilot-instructions.md</code>) at <code>.playbook/AGENTS.md</code>
-          and add your project-specific rules underneath.
+          and add your project-specific rules underneath. In Claude Code, import both: <code>@AGENTS.md</code> and <code>@.playbook/AGENTS.md</code>.
         </p>
+        <pre><code>Follow `.playbook/AGENTS.md`. Project-specific rules below take precedence.
+If `.playbook/AGENTS.md` is missing or empty, say so before starting work.
+
+## Project-Specific Rules
+- Stack, build and test commands, ...
+
+## Conflicts with the playbook
+- None yet.</code></pre>
+        <p>
+          Fresh clones need <code>git submodule update --init</code>. Adding the submodule alone changes nothing, so
+          <a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/blob/main/docs/INTEGRATIONS.md#check-that-it-loads">check that your tool loads it</a>.
+        </p>
+        <p style="margin-top:10px"><a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/blob/main/CHANGELOG.md">What's new in v1.2.0 →</a></p>
       </section>
 
       <footer>
