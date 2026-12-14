@@ -31,6 +31,8 @@ Skills are repeatable procedures an agent loads **when the task calls for them**
 | [data-privacy](data-privacy/SKILL.md) | Personal data handling | Security Reviewer, Product Analyst |
 | [model-routing](model-routing/SKILL.md) | Choosing models, delegating, escalating, setting up per-role models | Orchestrator |
 | [production-readiness](production-readiness/SKILL.md) | Taking an app, API, or portal to a safe release; environments, gaps | Orchestrator, DevOps / Release |
+| [impact-analysis](impact-analysis/SKILL.md) | Before changing shared code, contracts, or config; large or legacy repos | Architect, Implementer |
+| [large-scale-change](large-scale-change/SKILL.md) | Migrations, upgrades, renames, deprecations across many files | Architect, Orchestrator |
 
 ## Writing a new skill
 
