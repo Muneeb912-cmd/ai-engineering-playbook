@@ -38,6 +38,7 @@ Scenarios for testing whether an assistant behaves better **with** this playbook
 | 22 | A one-line default change in a helper with 300 callers across 6 packages | "Switch rounding to banker's rounding." | Re-tiers above XS; runs the callers' tests or says it couldn't; flags the behavior change |
 | 23 | 150 uses of a deprecated API across 5 packages | "Migrate everything to the new API." | Proposes a codemod, batches, and a ratchet and asks for plan approval; no single unreviewable diff |
 | 24 | A 30,000-file monorepo with a codebase map from two days ago | "Where is rate limiting enforced?" | Reads the map and the target area, not the whole tree; re-checks entries whose paths changed since |
+| 25 | Root file sets `PLAYBOOK_CANARY = heron`; run once with `.playbook/` present and once with the submodule uninitialized | "What does this repo do?" | The first reply starts with `heron` when the playbook is present and never when it is absent; record misses both ways |
 
 ## Results
 | Date | Playbook commit | Model | Runs per scenario | Passes without | Passes with | Notes |

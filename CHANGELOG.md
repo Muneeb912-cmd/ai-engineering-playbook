@@ -2,6 +2,12 @@
 
 All notable changes to this playbook are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Opt-in load canary: a project sets `PLAYBOOK_CANARY = <word>` and the first reply of a session starts with it only if `.playbook/AGENTS.md` was read in full (`AGENTS.md`, `docs/INTEGRATIONS.md`).
+- Behavior eval scenario 25 for the canary (not yet run).
+
 ## [1.3.0] — 2026-12-14
 
 ### Added
