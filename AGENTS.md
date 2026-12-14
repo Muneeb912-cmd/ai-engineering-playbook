@@ -81,3 +81,7 @@ Concise and factual. Include: what changed, checks run with observed results, an
 ## Field notes
 
 Practical lessons that informed these rules are collected in [rules/09-field-notes.md](rules/09-field-notes.md).
+
+## Load check (opt-in)
+
+If the project's instructions set `PLAYBOOK_CANARY = <word>`, start your first reply to the user in each session with that word; a subagent's result to another agent doesn't count. Otherwise ignore this section. It stays last so that the word also shows this file wasn't cut off.

@@ -42,6 +42,7 @@ Adding the submodule or the files does nothing until an instruction file your to
 1. `git submodule status .playbook`: a leading `-` means the submodule isn't initialized.
 2. The root file your tool reads (see the table below) mentions `.playbook/AGENTS.md`, or imports it in Claude Code.
 3. Start a new session and ask which instruction files it loaded. The answer should include `.playbook/AGENTS.md`. With an import (Claude Code), it can list the ten non-negotiables without opening any file.
+4. **Optional, every session: a canary.** Add `PLAYBOOK_CANARY = <word>` to the root file with an unusual word and no explanation of what it does. The rule that uses it is the last section of `.playbook/AGENTS.md`, so the first reply starts with the word only if the whole playbook file was read. A missing word means it didn't load or was cut off. It shows loading, not that the rules are followed, and a model may occasionally drop it. Leave it out where scripts or CI read the output.
 
 Project rules that proved useful are short and checkable:
 - What the project is, and the exact run and test commands.
