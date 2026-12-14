@@ -44,6 +44,8 @@ Each stage has an owning [agent role](agents/README.md) and one or more [skills]
 
 This table is the source of truth for tiers. At any tier, Integrate happens only when authorized, with DevOps / Release.
 
+**Size by blast radius, not diff size.** A one-line change to shared code, a public contract, config other services read, or code with callers outside the repository takes the tier of what it can break. [Impact analysis](skills/impact-analysis/SKILL.md) finds out.
+
 ## Load only what you need
 Keep this file loaded. Open a rule, role, or skill only when the task reaches it, usually one or two skills at a time. Don't read the whole playbook up front.
 
@@ -53,6 +55,9 @@ Size these by the same tiers.
 | Request | Skill | Rule |
 |---|---|---|
 | Audit or take over legacy code | [legacy-code-audit](skills/legacy-code-audit/SKILL.md) | |
+| Work in a large repository or monorepo | [codebase-reconnaissance](skills/codebase-reconnaissance/SKILL.md#in-a-large-repository) | [03](rules/03-efficient-usage.md) |
+| Change shared code, a contract, or config | [impact-analysis](skills/impact-analysis/SKILL.md) | [06](rules/06-verification.md) |
+| Migrate, upgrade, rename, or deprecate across many files (always L) | [large-scale-change](skills/large-scale-change/SKILL.md) | [02](rules/02-plan-and-implement.md#when-the-codebase-has-several-conventions) |
 | Review or plan tech debt | [tech-debt-review](skills/tech-debt-review/SKILL.md) | |
 | Clean up, simplify, refactor | [clean-code](skills/clean-code/SKILL.md) | [10](rules/10-clean-code.md) |
 | Build, fix, or speed up CI/CD (changes to deploys, secrets, or permissions are L) | [cicd-pipeline](skills/cicd-pipeline/SKILL.md) | [11](rules/11-ci-cd.md) |

@@ -8,8 +8,8 @@ metadata:
 # Verification and Self-Review
 
 ## Steps
-1. **Map criteria to checks.** Every acceptance criterion gets at least one piece of evidence.
-2. **Targeted first:** tests for touched modules, type-check, lint.
+1. **Map criteria to checks.** Every acceptance criterion gets at least one piece of evidence. If the suite isn't reliably green, compare against a baseline taken before the change ([rule 06](../../rules/06-verification.md#suites-that-arent-green-or-fast)).
+2. **Targeted first:** tests for touched modules and, for shared code, for their callers; type-check, lint.
 3. **Broader as risk warrants:** full suite, production build, migrations on a dev DB.
 4. **End-to-end for integrations:** drive the real flow on the local stack and observe responses (status codes, persisted fields).
 5. **UI:** check in a real browser/device at small and large widths, with realistic data volume.

@@ -18,7 +18,7 @@ Plan / design note · acceptance criteria · relevant files
 ## Responsibilities
 1. Confirm branch and `git status`; never overwrite uncommitted user work.
 2. Implement in small steps that each compile/type-check.
-3. Follow project conventions: naming, formatting, state management, error handling, design tokens.
+3. Follow project conventions: naming, formatting, state management, error handling, design tokens. Where several coexist, use the [current one](../rules/02-plan-and-implement.md#when-the-codebase-has-several-conventions).
 4. Reuse existing primitives and helpers before writing new ones.
 5. Handle edge cases and loading/empty/error states.
 6. Add or update tests alongside the code.

@@ -13,7 +13,7 @@ At the start of every S/M/L task, or when a request is vague ("make it more flex
 ## Steps
 1. **Restate** the request as an outcome in one sentence.
 2. **Load context:** project index → project context → latest report → `git status`.
-3. **Size it:** XS / S / M / L (see `AGENTS.md`). Risky areas (auth, payments, migrations, public exposure, releases) are L regardless of size.
+3. **Size it:** XS / S / M / L (see `AGENTS.md`). Risky areas (auth, payments, migrations, public exposure, releases) are L regardless of size. Changes to shared code take the tier of what they can break ([impact-analysis](../impact-analysis/SKILL.md)).
 4. **Decompose** vague asks into concrete capabilities.
 5. **Write acceptance criteria** — observable, testable.
 6. **Name what to preserve** (design system, public contracts, existing workflows).

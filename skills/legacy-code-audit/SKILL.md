@@ -12,7 +12,7 @@ Code you must change but nobody can fully explain: inherited repos, untested mod
 
 ## Steps
 1. **Frame** the audit: the decision it informs, what is in scope, and a time box. Audit read-only.
-2. **Baseline:** install, build, test, run. Record exact commands and failures. Treat an unfamiliar repo's scripts as untrusted: read install and build hooks before running them.
+2. **Baseline:** install, build, test, run. Record exact commands, failures, and flaky tests. Treat an unfamiliar repo's scripts as untrusted: read install and build hooks before running them. If it won't build on current tools, reproduce the old toolchain in a pinned container or VM; repairing the build is a separate task.
 3. **Inventory:** languages and versions, dependencies and their support status, entry points (routes, jobs, CLI, consumers), data stores, integrations, config and secrets handling.
 4. **Find hotspots:** files that change often and are complex or untested matter most.
    ```
@@ -22,13 +22,14 @@ Code you must change but nobody can fully explain: inherited repos, untested mod
 5. **Trace critical flows** end to end (auth, money, data writes, deletes).
 6. **Review hotspots:** error handling, concurrency, input validation, authorization, transactions, resource cleanup, duplicated business rules.
 7. **Ask history why:** `git log --follow -p -- <file>`, `git blame`, linked issues, before calling anything wrong.
-8. **Report** with the [audit template](../../templates/AUDIT_REPORT.md): severity, evidence, recommendation, unknowns.
+8. **Report** with the [audit template](../../templates/AUDIT_REPORT.md): severity, evidence, recommendation, unknowns. Turn unknowns into questions for the people who own or use the code.
+9. **Save the map.** In a large codebase, record what you verified in a [codebase map](../../templates/CODEBASE_MAP.md) so later sessions start from it.
 
 ## Making the first change safely
-1. Write **characterization tests** that pin current behavior, including odd behavior.
+1. Run [impact-analysis](../impact-analysis/SKILL.md) on the change, then write **characterization tests** that pin current behavior, including odd behavior.
 2. Find or create a **seam** (interface, wrapper, injected dependency) with the smallest possible edit.
 3. Refactor and change behavior in **separate commits**.
-4. For large replacements, move one slice at a time behind the old interface (strangler pattern), with a way back.
+4. For large replacements, move one slice at a time behind the old interface (strangler pattern), with a way back. When the change spans many call sites, use [large-scale-change](../large-scale-change/SKILL.md).
 
 ## Checks
 - Baseline recorded before any edit.

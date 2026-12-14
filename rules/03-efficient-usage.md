@@ -6,6 +6,7 @@ Optimize for **verified progress per unit of effort** — not for the fewest cal
 - Start with the smallest context that can answer the question. Targeted searches and line ranges beat whole-repo dumps.
 - Reuse what you already learned in this session and in existing reports. Don't rediscover.
 - Expand the search only when evidence shows the narrow search was insufficient.
+- In a large repository, go top-down: area map → target area → target files. Save what you verify in the codebase map rather than rediscovering it next session ([large-repo recon](../skills/codebase-reconnaissance/SKILL.md#in-a-large-repository)).
 
 ## Planning and batching
 - Plan proportionally — no essays for tiny fixes.

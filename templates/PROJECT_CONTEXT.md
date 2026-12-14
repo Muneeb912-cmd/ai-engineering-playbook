@@ -17,6 +17,8 @@ Setup: link to README / setup docs.
 ## Architecture
 - High-level layers and how they connect.
 - Key modules and file paths.
+- Large repository: link `CODEBASE_MAP.md` instead of growing this section.
+- Large-scale changes in progress: link each `MIGRATION_LEDGER.md`.
 
 ## Current verified state
 - Branch(es) and latest commit(s) — **checked on YYYY-MM-DD**.

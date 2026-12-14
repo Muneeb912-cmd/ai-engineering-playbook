@@ -10,12 +10,19 @@
 | Config / build | Full build, start the app |
 | Security-sensitive | Tests for allowed **and** denied paths |
 | Docs only | Link and render check |
+| Shared code, contract, or config | Tests for the callers found by [impact analysis](../skills/impact-analysis/SKILL.md), not only the changed file |
 
 Prefer end-to-end evidence for critical paths (e.g. sign in → upload → create → read back → clean up test data).
 
 ## Failures
 - Inspect failures; distinguish **pre-existing** from **introduced**.
 - Never delete, skip, or weaken tests just to make checks pass.
+
+## Suites that aren't green or fast
+Common in legacy and large codebases.
+- **Baseline before changing anything.** Run the checks you'll rely on against the unchanged code. Record failures, and flaky tests with how often they fail. After the change, compare: report new failures, fixed ones, and unchanged ones separately. A pre-existing failure is not a pass, and not something to hide.
+- **When the full suite is too slow to run per change,** run the tests selected by [impact analysis](../skills/impact-analysis/SKILL.md), name the selection command, and report the result as "affected tests only". The full suite runs in CI, and counts only once it has run there.
+- **When the code can't be built or run locally,** say so and record why. Reproduce the old toolchain in a container or VM pinned to its versions before guessing at fixes, and list what stays unverified.
 
 ## Self-review the final diff for
 - Requirement coverage

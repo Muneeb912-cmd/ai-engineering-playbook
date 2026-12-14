@@ -54,6 +54,13 @@ Project rules that proved useful are short and checkable:
 
 After updating the submodule, re-run `sync-agents.mjs` if you use it.
 
+### Large repositories and monorepos
+- **Keep the root file short** and put area rules next to the code: a nested `AGENTS.md` per package or area, or your tool's equivalent (a subdirectory `CLAUDE.md`, Cursor rules scoped by glob). The playbook pointer and any rule every area needs stay in the root file, because some tools never read [nested files](#nested-instruction-files); check how yours resolves them.
+- **An area file holds** what the area is, its exact build and test commands, the current convention and the deprecated ones, paths not to edit, and its owners. Keep weaknesses out of it unless the repository is private.
+- **Name generated, vendored, and third-party paths** in the root file, with what generates each.
+- **`CODEOWNERS`** tells the agent who reviews what; batches of a [large-scale change](../skills/large-scale-change/SKILL.md) follow it.
+- **Keep a private [codebase map](../templates/CODEBASE_MAP.md)** beside `PROJECT_CONTEXT.md` for what doesn't belong in the repository.
+
 ## 2. Wire it into your tool
 
 | Tool | Where instructions usually live | What to put there |

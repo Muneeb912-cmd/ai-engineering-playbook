@@ -9,8 +9,16 @@ All notable changes to this playbook are documented here. Format follows [Keep a
 - Field notes (rule 09): parallel agents and worktrees, shared machines, production readiness, host-only CI failures, stacked PRs, blocked actions, and unexplained failures.
 - Behavior eval scenarios 15–18 (not yet run) and a field-use record in `evals/`.
 - Examples of useful project rules in `docs/INTEGRATIONS.md`.
+- Skill `impact-analysis`: static, dynamic, and outside callers, build-graph queries, stored data, blast radius, and affected-test selection.
+- Skill `large-scale-change`: expand, ratchet, codemod, batches per owner, ledger, and contract.
+- Templates: `CODEBASE_MAP.md` (per-area map stamped with the commit it was verified at) and `MIGRATION_LEDGER.md`.
+- Large-repository path in `codebase-reconnaissance`; nested instruction files and `CODEOWNERS` in `docs/INTEGRATIONS.md`.
+- Rule 02: choosing the current convention when several coexist. Rule 06: failure baselines, affected-tests-only runs, and code that can't run locally.
+- Workflow playbooks for changes in large or legacy codebases and for large-scale changes; behavior eval scenarios 19–24 (not yet run).
 
 ### Changed
+- Tiers are set by blast radius, not diff size (`AGENTS.md`, `task-intake-and-planning`).
+- `legacy-code-audit` reproduces old toolchains, saves a codebase map, and links impact analysis and large-scale change.
 - `git-workflow`, `local-environment`, and `cicd-pipeline` skills carry the matching lessons.
 - README "Does It Work?" separates consistency checks, field use, and controlled evals.
 
