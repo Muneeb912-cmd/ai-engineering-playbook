@@ -2,7 +2,7 @@
 
 All notable changes to this playbook are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [1.3.0] — 2026-12-14
 
 ### Added
 - Skill `production-readiness`: environments, fail-fast configuration, honest first run, gap list, and evidence split by what can prove it.
