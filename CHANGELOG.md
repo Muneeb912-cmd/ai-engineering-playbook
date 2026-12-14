@@ -2,6 +2,18 @@
 
 All notable changes to this playbook are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Skill `production-readiness`: environments, fail-fast configuration, honest first run, gap list, and evidence split by what can prove it.
+- Field notes (rule 09): parallel agents and worktrees, shared machines, production readiness, host-only CI failures, stacked PRs, blocked actions, and unexplained failures.
+- Behavior eval scenarios 15–18 (not yet run) and a field-use record in `evals/`.
+- Examples of useful project rules in `docs/INTEGRATIONS.md`.
+
+### Changed
+- `git-workflow`, `local-environment`, and `cicd-pipeline` skills carry the matching lessons.
+- README "Does It Work?" separates consistency checks, field use, and controlled evals.
+
 ## [1.2.0] — 2026-12-13
 
 ### Added

@@ -42,6 +42,15 @@ git log -n <k> --oneline
 ```
 Report hashes and the pushed range from the output.
 
+## Pull requests
+- Base each PR on the integration branch, not on another PR's branch. Stacked PRs merged quickly land in their bases and need a cleanup PR.
+- If a hook or permission rule blocks `gh pr create`, `gh pr merge`, or a worktree removal, use the flow your project provides or give the user the exact command. Never bypass it.
+
+## Parallel branches and worktrees
+- One worktree per agent, with an absolute path in `git worktree add`. Agents push branches; the orchestrator reviews and opens PRs.
+- Before merging an agent branch: `git ls-tree <branch> node_modules` prints nothing (a committed dependency symlink replaces the real directory). Check every exit code.
+- Before building anything for testers: `git fetch`, compare the branches that carry work, and report which branch and commit went into the build.
+
 ## Create a repository (GitHub CLI)
 1. Confirm **owner** (personal vs organization), **name**, and **visibility** with the user.
 2. Check the name is free: `gh repo view <owner>/<name>` should fail.

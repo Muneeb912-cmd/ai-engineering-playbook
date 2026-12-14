@@ -43,6 +43,17 @@ Adding the submodule or the files does nothing until an instruction file your to
 2. The root file your tool reads (see the table below) mentions `.playbook/AGENTS.md`, or imports it in Claude Code.
 3. Start a new session and ask which instruction files it loaded. The answer should include `.playbook/AGENTS.md`. With an import (Claude Code), it can list the ten non-negotiables without opening any file.
 
+Project rules that proved useful are short and checkable:
+- What the project is, and the exact run and test commands.
+- Which branch maps to which environment, and what must pass before merging.
+- Where secrets live (outside the repository) and that they are never printed.
+- Server-side authorization, with a test for the denied path.
+- Migration rules: numbered, additive, never edit one that has shipped.
+- Domain invariants, such as money stored as integer minor units.
+- Shared-machine hazards: ports and databases that belong to other projects.
+
+After updating the submodule, re-run `sync-agents.mjs` if you use it.
+
 ## 2. Wire it into your tool
 
 | Tool | Where instructions usually live | What to put there |

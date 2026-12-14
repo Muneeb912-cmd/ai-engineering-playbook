@@ -4,11 +4,11 @@
 [![Release](https://img.shields.io/badge/release-v1.2.0-ff5b22.svg)](https://github.com/Muneeb912-cmd/ai-engineering-playbook/releases)
 [![AGENTS.md](https://img.shields.io/badge/standard-AGENTS.md-121317.svg)](AGENTS.md)
 [![Agent Roles](https://img.shields.io/badge/agent%20roles-13-2563eb.svg)](agents/README.md)
-[![Skills](https://img.shields.io/badge/SKILL.md%20workflows-26-16a34a.svg)](skills/README.md)
+[![Skills](https://img.shields.io/badge/SKILL.md%20workflows-27-16a34a.svg)](skills/README.md)
 [![Validate](https://github.com/Muneeb912-cmd/ai-engineering-playbook/actions/workflows/validate.yml/badge.svg)](https://github.com/Muneeb912-cmd/ai-engineering-playbook/actions/workflows/validate.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-7c3aed.svg)](CONTRIBUTING.md)
 
-**Universal `AGENTS.md`, AI coding rules, 13 multi-agent roles ("personalities"), 26 `SKILL.md` workflows, per-role model routing, and cross-session continuity templates for AI-assisted software engineering.**
+**Universal `AGENTS.md`, AI coding rules, 13 multi-agent roles ("personalities"), 27 `SKILL.md` workflows, per-role model routing, and cross-session continuity templates for AI-assisted software engineering.**
 
 Tool-agnostic plain Markdown — works out of the box with **Claude Code (`CLAUDE.md`)**, **Cursor (`.cursor/rules`)**, **GitHub Copilot (`.github/copilot-instructions.md`)**, **OpenAI Codex (`AGENTS.md`)**, **Gemini CLI (`GEMINI.md`)**, **Windsurf**, **Google Antigravity**, and any LLM chat interface.
 
@@ -23,7 +23,7 @@ This playbook gives any AI coding agent:
 - **Hard engineering guardrails** — understand first, preserve uncommitted user changes, never claim unverified test or push results.
 - **Right-sized delivery workflow** — proportional process for `XS`, `S`, `M`, and `L / Risky` tasks.
 - **13 specialized agent roles (personalities)** — switch hats in a single chat or assign roles across a multi-agent team.
-- **26 procedural `SKILL.md` skills** — repeatable checklists for planning, debugging, UI, security, Git, local stacks, CI/CD, testing, APIs, performance, operations, privacy, and model routing.
+- **27 procedural `SKILL.md` skills** — repeatable checklists for planning, debugging, UI, security, Git, local stacks, CI/CD, testing, APIs, performance, operations, privacy, model routing, and production readiness.
 - **Model routing** — each role and skill names the model class it needs, and a generator sets up per-role models in Claude Code, Codex, Cursor, and Copilot.
 - **Maintenance discipline** — legacy code audits, tech debt review, and lean, boilerplate-free code.
 - **Safe, verified continuity** — private, redacted, recoverable records (`PROJECT_INDEX.md`, `PROJECT_CONTEXT.md`, dated task reports) so any human or AI resumes work cleanly.
@@ -134,7 +134,7 @@ ai-engineering-playbook/
 ├── AGENTS.md                   # Entry point: 10 non-negotiables, tiers, flow, response contract
 ├── rules/                      # Engineering rules (01–08, 10–12) + field notes (09)
 ├── agents/                     # 13 agent personalities/roles + handoff protocol & severity scale
-├── skills/                     # 26 procedural SKILL.md workflows (YAML front matter)
+├── skills/                     # 27 procedural SKILL.md workflows (YAML front matter)
 ├── templates/                  # Context, task report, index, handoff, PR, audit report, debt register
 ├── evals/                      # Behavior scenarios to test whether the playbook helps
 ├── scripts/
@@ -191,7 +191,7 @@ Every role defines its **mission, personality, inputs, responsibilities, outputs
 
 ---
 
-## 26 Reusable `SKILL.md` Workflows (`skills/`)
+## 27 Reusable `SKILL.md` Workflows (`skills/`)
 
 | Skill | When to Invoke |
 |---|---|
@@ -221,6 +221,7 @@ Every role defines its **mission, personality, inputs, responsibilities, outputs
 | [observability-operations](skills/observability-operations/SKILL.md) | Logs, metrics, alerts, runbooks, and tested recovery |
 | [data-privacy](skills/data-privacy/SKILL.md) | Handling personal data from collection to deletion |
 | [model-routing](skills/model-routing/SKILL.md) | Detecting available models, delegating, and escalating |
+| [production-readiness](skills/production-readiness/SKILL.md) | Taking an app from working to safe to release, with an honest gap list |
 
 ---
 
@@ -260,7 +261,11 @@ Only if the repository is private and everyone who can read it may see them. Rep
 
 ## Does It Work?
 
-The validator checks that the repository is consistent. Whether assistants behave better with the playbook is a separate question: [evals/](evals/README.md) defines how to test it, and **no results are recorded yet**.
+There are three kinds of evidence, and only the first is complete:
+
+- **Consistency:** the validator checks links, counts, and metadata on every PR.
+- **Field use:** the playbook has been used on real production-readiness work in private products (mobile apps, APIs, and web portals), including L-tier work on environments, sign-in, push, payments, and CI. Rule [09](rules/09-field-notes.md) and the [production-readiness](skills/production-readiness/SKILL.md) skill came from it. What held up and what was missing is in [evals/README.md](evals/README.md#field-use).
+- **Controlled evals:** [evals/](evals/README.md) defines how to test whether assistants behave better with the playbook, and **no results are recorded yet**. Field use has no without-playbook baseline, so it doesn't show that outcomes improved.
 
 ---
 
