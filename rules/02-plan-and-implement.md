@@ -16,6 +16,13 @@ XS tasks need one sentence. L/risky tasks should get user sign-off on the plan.
 - Use patterns (MVVM, Clean Architecture, repositories, DI, layered services) only where the project already uses them or they provide real benefit.
 - Reuse existing primitives and design-system components before inventing new ones.
 
+## When the codebase has several conventions
+Large and old codebases mix generations of patterns (callbacks and `async`, class and function components, two ORMs). Choose the current one:
+1. The pattern the project's instructions or decision records name as current.
+2. Otherwise, the pattern in the newest work in the same area (`git log` on neighboring files), unless it is marked deprecated.
+
+New files and functions follow the current pattern. A small edit inside an old file may match that file so it stays readable. Don't copy a deprecated pattern into new code, and don't migrate the surrounding code unasked: record it as debt. If two current patterns conflict and the choice affects other people, ask.
+
 ## Avoid
 - Overengineering and speculative abstraction.
 - Duplicated logic.

@@ -26,7 +26,7 @@ flowchart TD
 | Stage | Exit criteria |
 |---|---|
 | 1 Intake | Tier chosen; outcome restated; context loaded; [main model fits the tier](MODEL-ROUTING.md) |
-| 2 Recon | Build/test commands known; target code and its tests located; Git state known |
+| 2 Recon | Build/test commands known; target code and its tests located; Git state known; for shared code, blast radius known and tier rechecked |
 | 3 Plan | Acceptance criteria, scope, risks, steps written; material questions answered |
 | 4 Implement | Diff complete; builds; targeted tests pass; self-reviewed |
 | 5 Verify | Every criterion has evidence; negative paths tested; test data cleaned up |
@@ -53,6 +53,12 @@ Everything above + changelog, version bump, migration plan, rollback plan, expli
 
 ### Legacy code audit (M–L)
 Intake (what decision does it inform?) → `legacy-code-audit`, read-only: baseline → map → hotspots → findings → [audit report](../templates/AUDIT_REPORT.md) → store privately → user decides. Fixes are separate tasks.
+
+### Change in a large or legacy codebase (tier by blast radius)
+Recon through the area map (`codebase-reconnaissance`, large-repo path) → `impact-analysis` → re-tier → baseline failing and flaky tests → characterization tests for uncovered callers → implement in the current convention ([rule 02](../rules/02-plan-and-implement.md#when-the-codebase-has-several-conventions)) → affected tests compared with the baseline → report → update the [codebase map](../templates/CODEBASE_MAP.md).
+
+### Large-scale change or migration (L)
+`impact-analysis` with a count → plan at `deep`, approved → expand → ratchet → codemod tested on fixtures → one batch per owner, each reviewed and revertible → [ledger](../templates/MIGRATION_LEDGER.md) updated after every batch → contract with the owner's approval. Procedure: `large-scale-change`.
 
 ### Tech debt review (S–M)
 Load the register → gather evidence → score → decide → report the top 3 → schedule paydown as separate tasks.
