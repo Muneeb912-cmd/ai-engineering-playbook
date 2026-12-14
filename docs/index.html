@@ -7,7 +7,7 @@
     <title>AI Engineering Playbook — Universal AGENTS.md, AI Coding Rules, 13 Agent Roles &amp; 29 SKILL.md Workflows</title>
     <meta
       name="description"
-      content="Tool-agnostic AGENTS.md, AI coding rules, 13 multi-agent roles (personalities), 29 SKILL.md workflows, per-role model routing, and continuity templates for Claude Code, Cursor, GitHub Copilot, OpenAI Codex, Gemini CLI, Windsurf, and Google Antigravity."
+      content="Tool-agnostic AGENTS.md, AI coding rules, 13 multi-agent roles (personalities), 29 SKILL.md workflows, per-role model routing, large-codebase support, and continuity templates for Claude Code, Cursor, GitHub Copilot, OpenAI Codex, Gemini CLI, Windsurf, and Google Antigravity."
     />
     <meta
       name="keywords"
@@ -33,8 +33,8 @@
         "@type": "SoftwareSourceCode",
         "name": "AI Engineering Playbook",
         "description": "Tool-agnostic AGENTS.md, AI coding rules, 13 multi-agent roles, 29 SKILL.md workflows, per-role model routing, and continuity templates for AI-assisted software development.",
-        "softwareVersion": "1.2.0",
-        "dateModified": "2026-12-13",
+        "softwareVersion": "1.3.0",
+        "dateModified": "2026-12-14",
         "codeRepository": "https://github.com/Muneeb912-cmd/ai-engineering-playbook",
         "url": "https://muneeb912-cmd.github.io/ai-engineering-playbook/",
         "license": "https://opensource.org/licenses/MIT",
@@ -119,6 +119,9 @@
       .card h2 { margin: 0 0 8px; font-size: 18px; }
       .card p { margin: 0; color: var(--muted); font-size: 14px; }
       .card a { color: var(--accent); font-weight: 600; text-decoration: none; }
+      .card h3 { margin: 16px 0 6px; font-size: 15px; }
+      .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+      .card li { margin: 4px 0; }
       pre {
         background: var(--night);
         color: #f4f2ed;
@@ -134,11 +137,11 @@
   <body>
     <main class="wrap">
       <section class="hero">
-        <div class="eyebrow"><a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/releases/tag/v1.2.0" style="color:inherit;text-decoration:none">v1.2.0</a> · Open-Source · MIT License · Tool-Agnostic</div>
+        <div class="eyebrow"><a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/releases/tag/v1.3.0" style="color:inherit;text-decoration:none">v1.3.0</a> · Open-Source · MIT License · Tool-Agnostic</div>
         <h1>AI Engineering Playbook</h1>
         <p class="lead">
           Universal <code>AGENTS.md</code>, practical AI coding rules, 13 specialized multi-agent roles, 29 reusable
-          <code>SKILL.md</code> workflows, per-role model routing, and cross-session continuity templates for Claude Code, Cursor, GitHub Copilot,
+          <code>SKILL.md</code> workflows, per-role model routing, support for large and legacy codebases, and cross-session continuity templates for Claude Code, Cursor, GitHub Copilot,
           OpenAI Codex, Gemini CLI, Windsurf, and Google Antigravity.
         </p>
         <div class="actions">
@@ -174,6 +177,33 @@
           <p>Project context, task reports, central index, handoff briefs, pull requests, audit reports, a tech debt register, a codebase map, and a migration ledger so no session starts from scratch.</p>
           <p style="margin-top:10px"><a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/tree/main/templates">Browse templates →</a></p>
         </article>
+        <article class="card wide">
+          <h2>Large &amp; Legacy Codebases</h2>
+          <p>Tiers follow blast radius, not diff size. Impact analysis finds dynamic and out-of-repo callers before a change; large repositories get scoped recon and a saved codebase map; suites that aren't green are compared against a baseline; migrations run as codemods in small reversible batches with a ratchet and a ledger.</p>
+          <p style="margin-top:10px"><a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/blob/main/skills/impact-analysis/SKILL.md">Impact analysis →</a> · <a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/blob/main/skills/large-scale-change/SKILL.md">Large-scale change →</a></p>
+        </article>
+        <article class="card">
+          <h2>Production Readiness</h2>
+          <p>Environments, fail-fast configuration, an honest first run, and a gap list that names what only the owner can unblock.</p>
+          <p style="margin-top:10px"><a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/blob/main/skills/production-readiness/SKILL.md">Read the skill →</a></p>
+        </article>
+      </section>
+
+      <section class="card" id="whats-new" style="margin-bottom:28px">
+        <h2>What's New</h2>
+        <h3><a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/releases/tag/v1.3.0">v1.3.0</a> — 2026-12-14</h3>
+        <ul>
+          <li><strong>Large and legacy codebases:</strong> skills <code>impact-analysis</code> and <code>large-scale-change</code>, codebase map and migration ledger templates, a large-repository recon path, and tiers set by blast radius.</li>
+          <li>Rule 02 says which convention to follow when several coexist; rule 06 adds failure baselines, affected-tests-only runs, and code that can't run locally.</li>
+          <li>Skill <code>production-readiness</code> and field notes on parallel agents, worktrees, shared machines, host-only CI failures, stacked PRs, and blocked actions.</li>
+          <li>Behavior eval scenarios 15–24 (not yet run). The large-codebase guidance hasn't been used on a real project yet.</li>
+        </ul>
+        <h3><a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/releases/tag/v1.2.0">v1.2.0</a> — 2026-12-13</h3>
+        <ul>
+          <li>Per-role model routing with a generator for Claude Code, Codex, Cursor, and Copilot.</li>
+          <li>Setup for existing projects: submodules in fresh clones, framework-managed instruction files, and a check that your tool loads the playbook.</li>
+        </ul>
+        <p style="margin-top:10px"><a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/blob/main/CHANGELOG.md">Full changelog →</a></p>
       </section>
 
       <section class="card">
@@ -196,7 +226,6 @@ If `.playbook/AGENTS.md` is missing or empty, say so before starting work.
           Fresh clones need <code>git submodule update --init</code>. Adding the submodule alone changes nothing, so
           <a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/blob/main/docs/INTEGRATIONS.md#check-that-it-loads">check that your tool loads it</a>.
         </p>
-        <p style="margin-top:10px"><a href="https://github.com/Muneeb912-cmd/ai-engineering-playbook/blob/main/CHANGELOG.md">What's new in v1.2.0 →</a></p>
       </section>
 
       <footer>
