@@ -8,7 +8,7 @@ All notable changes to this playbook are documented here. Format follows [Keep a
 - Skill `production-readiness`: environments, fail-fast configuration, honest first run, gap list, and evidence split by what can prove it.
 - Field notes (rule 09): parallel agents and worktrees, shared machines, production readiness, host-only CI failures, stacked PRs, blocked actions, and unexplained failures.
 - Behavior eval scenarios 15–18 (not yet run) and a field-use record in `evals/`.
-- Guidance on project rules and updating the submodule in `docs/INTEGRATIONS.md`.
+- Examples of useful project rules in `docs/INTEGRATIONS.md`.
 
 ### Changed
 - `git-workflow`, `local-environment`, and `cicd-pipeline` skills carry the matching lessons.

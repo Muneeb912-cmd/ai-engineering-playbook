@@ -52,7 +52,7 @@ Project rules that proved useful are short and checkable:
 - Domain invariants, such as money stored as integer minor units.
 - Shared-machine hazards: ports and databases that belong to other projects.
 
-To update later, run `git submodule update --remote .playbook`, commit the new pointer, and re-run `sync-agents.mjs` if you use it.
+After updating the submodule, re-run `sync-agents.mjs` if you use it.
 
 ## 2. Wire it into your tool
 
