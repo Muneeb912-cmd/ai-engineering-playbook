@@ -2,7 +2,7 @@
 
 All notable changes to this playbook are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [1.4.0] — 2026-12-29
 
 ### Added
 - `docs/CROSS-MODEL-HANDOFF.md`: moving a task between models and tools — where each kind of context lives, what doesn't transfer, and a prompt for starting in the new tool.
