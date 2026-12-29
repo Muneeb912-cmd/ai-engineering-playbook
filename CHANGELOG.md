@@ -2,6 +2,15 @@
 
 All notable changes to this playbook are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- `docs/CROSS-MODEL-HANDOFF.md`: moving a task between models and tools — where each kind of context lives, what doesn't transfer, and a prompt for starting in the new tool.
+- Behavior eval scenarios 26–28 for handoffs. Scenario 26 was run between two Claude models and tied with and without the playbook; 27 (different vendors' tools) and 28 are not yet run.
+
+### Changed
+- `HANDOFF.md` template records decisions made in chat, rejected approaches, uncommitted work, and commands; `resume-and-handoff` matches.
+
 ## [1.3.1] — 2026-12-14
 
 ### Added

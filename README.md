@@ -73,6 +73,8 @@ node .playbook/scripts/sync-agents.mjs --platform claude-code --dry-run   # prev
 
 Using cheaper models everywhere isn't automatically cheaper. Switching the main model discards the prompt cache, and each new agent starts cold. So the rules route **delegated** work, choose the main model at the start of a task, delegate only when it pays, and never lower security reviews to save usage. Setup and platform notes: **[docs/MODEL-ROUTING.md](docs/MODEL-ROUTING.md)**.
 
+Switching to another model or tool partway through a task? Context moves through files, not chat history: **[docs/CROSS-MODEL-HANDOFF.md](docs/CROSS-MODEL-HANDOFF.md)**.
+
 ---
 
 ## Quick Start (30 Seconds)
@@ -147,6 +149,7 @@ ai-engineering-playbook/
 └── docs/
     ├── WORKFLOW.md             # End-to-end delivery lifecycle, stage gates & playbooks
     ├── MODEL-ROUTING.md        # Model classes, setup, and platform notes
+    ├── CROSS-MODEL-HANDOFF.md  # Moving a task between models and tools
     └── INTEGRATIONS.md         # Wiring guide for Claude, Cursor, Copilot, Codex, Gemini, Antigravity
 ```
 
@@ -272,7 +275,7 @@ There are three kinds of evidence, and only the first is complete:
 - **Consistency:** the validator checks links, counts, and metadata on every PR.
 - **Field use:** the playbook has been used on real production-readiness work in private products (mobile apps, APIs, and web portals), including L-tier work on environments, sign-in, push, payments, and CI. Rule [09](rules/09-field-notes.md) and the [production-readiness](skills/production-readiness/SKILL.md) skill came from it. What held up and what was missing is in [evals/README.md](evals/README.md#field-use).
   The large-codebase guidance (impact analysis, large-scale change, large-repository recon) came later and has **not been used on a real project yet**; eval scenarios 19–24 cover it.
-- **Controlled evals:** [evals/](evals/README.md) defines how to test whether assistants behave better with the playbook, and **no results are recorded yet**. Field use has no without-playbook baseline, so it doesn't show that outcomes improved.
+- **Controlled evals:** [evals/](evals/README.md) defines how to test whether assistants behave better with the playbook, and the **only one run so far was a tie** (a handoff between two models). Field use has no without-playbook baseline, so it doesn't show that outcomes improved.
 
 ---
 

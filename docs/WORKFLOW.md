@@ -75,6 +75,9 @@ Release playbook + no secrets in client → `code-hardening` → test the releas
 ### CI/CD change or optimization (M; L for deploys, secrets, or permissions)
 Read pipeline and run history → measure baseline → change → validate → security review → push (if authorized) → observe real runs → report before → after and rollback.
 
+### Move a task to another model or tool
+Stop at a describable point → write the [handoff](../templates/HANDOFF.md) → fresh session → restate goal and constraints → reconcile with the repo → re-run checks → continue. Guide: [CROSS-MODEL-HANDOFF.md](CROSS-MODEL-HANDOFF.md).
+
 ## Working solo vs. multi-agent
 
 - **Solo:** run stages sequentially and announce role switches. Keep reviewer passes honest by re-reading the diff with that role's checklist. Don't switch models per role; [delegate](MODEL-ROUTING.md) the steps where a separate agent pays.

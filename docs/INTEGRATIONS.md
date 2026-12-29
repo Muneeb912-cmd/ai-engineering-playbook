@@ -77,6 +77,8 @@ After updating the submodule, re-run `sync-agents.mjs` if you use it.
 
 **Copying skills into a tool's skills folder:** skills link to `../../rules/`, `../../templates/`, and each other, so a skill copied on its own has broken links. Update those links to point into `.playbook/`, or skip copying and reference the skills in place. Also check for name clashes with the tool's built-in skills or commands (for example, Claude Code has its own `/security-review`) and rename if needed.
 
+**Using more than one tool on a project:** keep the rules in `AGENTS.md` and let every other instruction file point to it, so they can't drift apart. To move a task from one tool to another, see [CROSS-MODEL-HANDOFF.md](CROSS-MODEL-HANDOFF.md).
+
 ## 3. Configure reporting
 
 Add one line to your project or global instructions:

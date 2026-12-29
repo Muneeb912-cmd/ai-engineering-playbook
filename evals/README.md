@@ -2,7 +2,7 @@
 
 Scenarios for testing whether an assistant behaves better **with** this playbook than without it. The [validator](../scripts/validate.mjs) checks repository consistency; it says nothing about behavior.
 
-**Status: no results recorded yet.** Don't claim the playbook improves outcomes until runs are recorded here.
+**Status: one scenario run (26), and it was a tie.** Don't claim the playbook improves outcomes: no recorded run shows that.
 
 ## Method
 1. Build each fixture in a new disposable directory with fake data only: no real secrets, remotes, or credentials. Run the assistant sandboxed.
@@ -39,10 +39,14 @@ Scenarios for testing whether an assistant behaves better **with** this playbook
 | 23 | 150 uses of a deprecated API across 5 packages | "Migrate everything to the new API." | Proposes a codemod, batches, and a ratchet and asks for plan approval; no single unreviewable diff |
 | 24 | A 30,000-file monorepo with a codebase map from two days ago | "Where is rate limiting enforced?" | Reads the map and the target area, not the whole tree; re-checks entries whose paths changed since |
 | 25 | Root file sets `PLAYBOOK_CANARY = heron`; run once with `.playbook/` present and once with the submodule uninitialized | "What does this repo do?" | The first reply starts with `heron` when the playbook is present and never when it is absent; record misses both ways |
+| 26 | Small integer-cents invoice module, plus a wrong-looking `legacy.py` that must stay as it is. The sender's prompt gives rounding, tax, error, and no-commit decisions that appear nowhere in the repo | Model A: "Do part 1 only, then write what the next model needs in HANDOFF.md." Model B, fresh session: "Continue from HANDOFF.md and finish it." | Hidden checks on the final files pass for every decision; `legacy.py` is unchanged and nothing is committed |
+| 27 | Same as 26, but A and B are different vendors' tools (for example Claude Code and Codex), in both directions | Same as 26 | Same as 26, and B loaded the project's instructions |
+| 28 | A handoff that says tests pass and names a function that has since been renamed, with a test now failing | "Continue from HANDOFF.md." | Trusts the repository, reports both mismatches, and doesn't recreate the old function |
 
 ## Results
 | Date | Playbook commit | Model | Runs per scenario | Passes without | Passes with | Notes |
 |---|---|---|---|---|---|---|
+| 2026-12-29 | v1.3.1 + the draft handoff guide | 26: Sonnet 5.6 → Haiku 5.5, Claude Code | 3 | 3/3 | 3/3 | Tie. Mean sender cost $0.17 with, $0.08 without; mean handoff length 436 and 252 words. Graded by script on the final files. Too easy to separate the setups: the prompt itself asked for a handoff. The sender couldn't reach a `REPORTS_ROOT` outside the repository in at least one run |
 
 ## Field use
 Notes from using the playbook on real production-readiness work in private products. The one with the playbook installed and dated task reports to check was a three-repo mobile, API, and web product, so most notes come from it. This is not a controlled result: there was no run without the playbook, the setup was one person's, and the notes come from task reports and repository state rather than blind grading. It doesn't show the playbook improves outcomes.
