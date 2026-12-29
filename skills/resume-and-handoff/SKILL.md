@@ -21,14 +21,16 @@ TO:
 GOAL:
 CONTEXT:      paths, branch, commit, relevant findings
 DONE SO FAR:  verified facts only
+DECISIONS:    including those made in chat, with reasons; approaches tried and rejected
 REQUEST:      exact action
 ACCEPTANCE:   how the receiver knows it's done
 CONSTRAINTS:  don'ts, approvals, deadlines
 OPEN RISKS:
 ```
-Use [`templates/HANDOFF.md`](../../templates/HANDOFF.md) for longer handoffs.
+Use [`templates/HANDOFF.md`](../../templates/HANDOFF.md) for longer handoffs and whenever the receiver is a different model or tool. It has none of your chat, tool memory, or approvals: follow [moving work between models and tools](../../docs/CROSS-MODEL-HANDOFF.md).
 
 ## Pitfalls
 - Trusting memory or a summary over the current files.
 - Pasting whole conversation history into a handoff.
 - Handing off without acceptance criteria.
+- Leaving a decision the user made in chat out of the brief.
